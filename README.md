@@ -271,6 +271,8 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [Lightning AI Studios](https://lightning.ai/): Cloud studios for PyTorch Lightning. `Intermediate`
 * [Modal](https://modal.com/): Serverless GPUs for experiments (free credits). `Intermediate`
 
+
+* [Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor): Replay animated explanations and inspect an open-source model-comparison benchmark; generating new lessons needs API keys. `Intermediate`
 ## Newsletters and reading
 * [The Batch (DeepLearning.AI)](https://www.deeplearning.ai/the-batch/): Weekly AI news from Andrew Ng's team. `Beginner` `Editor's pick`
 * [Import AI (Jack Clark)](https://importai.substack.com/): Research and policy oriented AI newsletter. `Intermediate`
