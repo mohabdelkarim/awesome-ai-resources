@@ -303,6 +303,8 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [Lightning AI Studios](https://lightning.ai/): Cloud studios for PyTorch Lightning. `Intermediate`
 * [Modal](https://modal.com/): Serverless GPUs for experiments (free credits). `Intermediate`
 
+
+* [Lynote AI Study Agent](https://github.com/lynote-ai/ai-study-agent): Study a runnable tutor skill with registry-based permissions and code-judged mock behavior tests; real-model runs require API keys. `Intermediate`
 ## Newsletters and reading
 * [The Batch (DeepLearning.AI)](https://www.deeplearning.ai/the-batch/): Weekly AI news from Andrew Ng's team. `Beginner`
 * [Import AI (Jack Clark)](https://importai.substack.com/): Research and policy oriented AI newsletter. `Intermediate`
