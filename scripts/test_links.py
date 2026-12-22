@@ -1,5 +1,6 @@
 """Offline tests for the link checker. Run: python -m unittest discover -s scripts -p "test_*.py"."""
 
+import re
 import sys
 import tempfile
 import unittest
@@ -7,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_and_repair_links import replace_url, write_report  # noqa: E402
-from verify_links import CheckResult, LinkRef, moved_warning  # noqa: E402
+from verify_links import CheckResult, LinkRef, moved_warning, repo_root  # noqa: E402
 
 
 def result(old: str, new: str) -> CheckResult:
@@ -54,6 +55,36 @@ class ReportTest(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
         self.assertIn("## Needs review", text)
         self.assertNotIn("All links healthy", text)
+
+
+class ReadmeFormatTest(unittest.TestCase):
+    def setUp(self):
+        self.text = (repo_root() / "README.md").read_text(encoding="utf-8")
+        self.entries = [
+            line for line in self.text.splitlines()
+            if line.startswith("* [") and "](http" in line
+        ]
+
+    def test_entries_follow_the_contributing_format(self):
+        pattern = re.compile(
+            r"\* \[[^\]]+\]\(https://[^)\s]+\): .+\. "
+            r"`(Beginner|Intermediate|Advanced)`( `Editor's pick`)?"
+        )
+        bad = [line for line in self.entries if not pattern.fullmatch(line)]
+        self.assertEqual(bad, [])
+
+    def test_no_duplicate_urls(self):
+        urls = [re.search(r"\]\((\S+?)/?\)", line).group(1) for line in self.entries]
+        self.assertEqual(sorted({u for u in urls if urls.count(u) > 1}), [])
+
+    def test_contents_links_point_to_headings(self):
+        headings = {
+            re.sub(r"[^\w\- ]", "", line.lstrip("# ").lower()).replace(" ", "-")
+            for line in self.text.splitlines() if re.match(r"#+ ", line)
+        }
+        anchors = re.findall(r"\]\(#([^)]+)\)", self.text)
+        self.assertTrue(anchors)
+        self.assertEqual([a for a in anchors if a not in headings], [])
 
 
 if __name__ == "__main__":

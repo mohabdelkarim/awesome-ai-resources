@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Commit the weekly report to main. Put suggested README repairs on a branch for
-# review and open one issue about them, so AI suggestions never land unreviewed.
+# review and open one pull request, so AI suggestions never land unreviewed.
 set -euo pipefail
 
 report="link-health-report.md"
@@ -19,9 +19,17 @@ if ! git diff --quiet -- README.md; then
   git stash pop --quiet
 
   title="Review suggested link repairs"
-  open_issues="$(gh issue list --state open --search "\"$title\" in:title" --json number --jq length)"
-  if [ "$open_issues" = "0" ]; then
-    gh issue create --title "$title" --body "The weekly check found dead links and suggested replacements. Review them and open a pull request: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${default_branch}...${branch}?expand=1"
+  body="The weekly check found dead links and suggested replacements. Open every new link before merging."
+  compare="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${default_branch}...${branch}?expand=1"
+  open_prs="$(gh pr list --state open --head "$branch" --json number --jq length)"
+  if [ "$open_prs" = "0" ]; then
+    # The default bot token may not open pull requests; fall back to an issue.
+    if ! gh pr create --base "$default_branch" --head "$branch" --title "$title" --body "$body"; then
+      open_issues="$(gh issue list --state open --search "\"$title\" in:title" --json number --jq length)"
+      if [ "$open_issues" = "0" ]; then
+        gh issue create --title "$title" --body "$body Open a pull request: $compare"
+      fi
+    fi
   fi
 fi
 
