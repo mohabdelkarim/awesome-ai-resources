@@ -259,6 +259,7 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [llama.cpp](https://github.com/ggml-org/llama.cpp): Efficient C/C++ LLM inference. `Intermediate`
 * [Open WebUI](https://github.com/open-webui/open-webui): ChatGPT-like UI for Ollama / OpenAI APIs. `Beginner`
 * [Jan](https://jan.ai/): Offline-first desktop AI. `Beginner`
+* [Orkas (source build)](https://github.com/Orkas-AI/Orkas): Desktop workspace for document Q&A and project agents with a local model endpoint. `Beginner`
 * [vLLM](https://github.com/vllm-project/vllm): High-throughput serving engine. `Advanced`
 * [Hugging Face Transformers](https://huggingface.co/docs/transformers): The Python model library. `Intermediate`
 
