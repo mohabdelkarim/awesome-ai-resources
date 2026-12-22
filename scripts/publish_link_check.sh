@@ -6,6 +6,14 @@ set -euo pipefail
 report="link-health-report.md"
 branch="link-check/repairs"
 base="$(git rev-parse HEAD)"
+
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  cat "$report" >> "$GITHUB_STEP_SUMMARY"
+fi
+if [ -z "${GH_TOKEN:-}" ]; then
+  echo "OWNER_TOKEN is not set; report is in the job summary, nothing pushed."
+  exit 0
+fi
 default_branch="$(git branch --show-current)"
 
 if ! git diff --quiet -- README.md; then
