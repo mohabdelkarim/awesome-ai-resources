@@ -112,42 +112,41 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 ### Courses
 * [Neural Networks: Zero to Hero (Andrej Karpathy)](https://karpathy.ai/zero-to-hero.html): Build neural nets and GPT pieces from scratch. `Intermediate` `Editor's pick`
 * [DeepLearning.AI Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning): CNNs, RNNs, sequence models (audit free). `Intermediate`
-* [Stanford CS231n](http://cs231n.stanford.edu/): Computer vision classic course. `Advanced`
-* [MIT 6.S191 Introduction to Deep Learning](http://introtodeeplearning.com/): Short, intense DL intro with labs. `Intermediate` `Editor's pick`
+* [Stanford CS231n](https://cs231n.stanford.edu/): Computer vision classic course. `Advanced`
+* [MIT 6.S191 Introduction to Deep Learning](https://introtodeeplearning.com/): Short, intense DL intro with labs. `Intermediate` `Editor's pick`
 * [NYU Deep Learning (Yann LeCun)](https://atcold.github.io/NYU-DLSP21/): Free course materials and notebooks. `Advanced`
 
 ### Frameworks and docs
-* [PyTorch Tutorials](https://pytorch.org/tutorials/): Official beginner to advanced tutorials. `Beginner` `Editor's pick`
+* [PyTorch Tutorials](https://docs.pytorch.org/tutorials/): Official beginner to advanced tutorials. `Beginner` `Editor's pick`
 * [TensorFlow Tutorials](https://www.tensorflow.org/tutorials): Official Keras/TF learning path. `Beginner`
 * [JAX Documentation](https://docs.jax.dev/en/latest/): Composable NumPy + autodiff. `Advanced`
 
 ### Free books
 * [Deep Learning Book (Goodfellow, Bengio, Courville)](https://www.deeplearningbook.org/): Free online deep learning textbook. `Advanced` `Editor's pick`
 * [Dive into Deep Learning](https://d2l.ai/): Interactive free book with code (PyTorch/MXNet/JAX). `Intermediate` `Editor's pick`
-* [Neural Networks and Deep Learning (Nielsen)](http://neuralnetworksanddeeplearning.com/): Friendly free online book. `Beginner`
+* [Neural Networks and Deep Learning (Nielsen)](https://neuralnetworksanddeeplearning.com/): Friendly free online book. `Beginner`
 
 ---
 
 ## NLP and LLMs
 
 ### Courses
-* [Hugging Face NLP Course](https://huggingface.co/learn/nlp-course): Transformers, tokenizers, fine-tuning. `Intermediate` `Editor's pick`
+* [Hugging Face LLM Course](https://huggingface.co/learn/llm-course): Transformers, tokenizers, fine-tuning. `Intermediate` `Editor's pick`
 * [Stanford CS224n NLP with Deep Learning](https://web.stanford.edu/class/cs224n/): Foundational NLP course. `Advanced`
 * [DeepLearning.AI Generative AI courses](https://www.deeplearning.ai/courses/): Short free GenAI / LLM courses. `Beginner` `Editor's pick`
 * [LangChain Academy](https://academy.langchain.com/): Free courses on LangChain and LangGraph. `Intermediate`
 
 ### Prompting and LLM engineering
-* [OpenAI Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering): Official prompting patterns. `Beginner`
-* [Anthropic Prompt Engineering Overview](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview): Claude-focused prompting. `Beginner`
+* [OpenAI Prompt Engineering Guide](https://developers.openai.com/api/docs/guides/prompt-engineering): Official prompting patterns. `Beginner`
+* [Anthropic Prompt Engineering Overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview): Claude-focused prompting. `Beginner`
 * [Prompt Engineering Guide](https://www.promptingguide.ai/): Community-maintained prompting encyclopedia. `Beginner` `Editor's pick`
-* [OpenAI Cookbook](https://cookbook.openai.com/): Practical LLM recipes and notebooks. `Intermediate`
+* [OpenAI Cookbook](https://developers.openai.com/cookbook): Practical LLM recipes and notebooks. `Intermediate`
 
 ### Papers and reading lists
 * [Attention Is All You Need](https://arxiv.org/abs/1706.03762): The Transformer paper. `Advanced` `Editor's pick`
 * [BERT](https://arxiv.org/abs/1810.04805): Bidirectional pretraining breakthrough. `Advanced`
 * [GPT-3 / Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165): Scaling and in-context learning. `Advanced`
 * [Illustrated Transformer (Jay Alammar)](https://jalammar.github.io/illustrated-transformer/): Best visual explainer. `Beginner` `Editor's pick`
-* [Papers With Code NLP](https://paperswithcode.com/area/natural-language-processing): Papers, leaderboards, and code. `Intermediate`
 
 ---
 
@@ -155,14 +154,14 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 
 ### Courses and guides
 * [Hugging Face Agents Course](https://huggingface.co/learn/agents-course): Build agents end-to-end, free. `Intermediate` `Editor's pick`
-* [Anthropic Courses](https://github.com/anthropics/courses): Prompting, tool use, RAG, agents. `Intermediate` `Editor's pick`
-* [LangChain RAG Tutorials](https://python.langchain.com/docs/tutorials/rag/): Official RAG walkthrough. `Intermediate`
-* [LlamaIndex Documentation](https://docs.llamaindex.ai/en/stable/): Data framework for LLM apps. `Intermediate`
-* [OpenAI Assistants / Responses docs](https://platform.openai.com/docs/overview): Official OpenAI API building blocks. `Intermediate`
+* [Claude Cookbooks](https://github.com/anthropics/claude-cookbooks): Official notebooks and recipes for building with Claude. `Intermediate`
+* [LangChain RAG Tutorials](https://docs.langchain.com/oss/python/deepagents/rag): Official RAG walkthrough. `Intermediate`
+* [LlamaIndex Documentation](https://developers.llamaindex.ai/python/framework/): Data framework for LLM apps. `Intermediate`
+* [OpenAI API docs](https://developers.openai.com/api/docs): Official OpenAI API building blocks. `Intermediate`
 
 ### Agent frameworks
-* [LangGraph](https://langchain-ai.github.io/langgraph/): Stateful multi-actor agent graphs. `Intermediate`
-* [Microsoft AutoGen](https://microsoft.github.io/autogen/): Multi-agent conversation framework. `Intermediate`
+* [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview): Stateful multi-actor agent graphs. `Intermediate`
+* [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/): Microsoft's agent framework and the recommended successor to AutoGen. `Intermediate`
 * [CrewAI](https://docs.crewai.com/): Role-based multi-agent crews. `Intermediate`
 * [Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/): Microsoft orchestration SDK. `Intermediate`
 
@@ -177,7 +176,7 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 
 ### Computer vision
 * [Hugging Face Computer Vision Course](https://huggingface.co/learn/computer-vision-course): Free CV with transformers/diffusers. `Intermediate`
-* [PyTorch Vision Docs](https://pytorch.org/vision/stable/index.html): Models, datasets, transforms. `Intermediate`
+* [PyTorch Vision Docs](https://docs.pytorch.org/vision/stable/index.html): Models, datasets, transforms. `Intermediate`
 
 ### Speech and multimodal
 * [OpenAI Whisper](https://github.com/openai/whisper): Robust speech recognition. `Intermediate`
@@ -187,11 +186,10 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 ### MLOps and production
 * [Made With ML](https://madewithml.com/): Production ML course (free). `Intermediate` `Editor's pick`
 * [Full Stack Deep Learning](https://fullstackdeeplearning.com/): Course on shipping ML systems. `Intermediate`
-* [Weights and Biases Docs](https://docs.wandb.ai/): Experiment tracking. `Beginner`
+* [Weights and Biases Docs](https://docs.coreweave.com/forge-home): Experiment tracking. `Beginner`
 * [MLflow Documentation](https://mlflow.org/docs/latest/index.html): Open-source ML lifecycle. `Intermediate`
 
 ### Careers and interviews
-* [Hugging Face Jobs](https://huggingface.co/jobs): ML/AI job board. `Beginner`
 * [Machine Learning Interview (khangich)](https://github.com/khangich/machine-learning-interview): Curated ML system design and interview notes. `Intermediate`
 * [Chip Huyen ML interviews and systems](https://huyenchip.com/): Essays on ML systems and careers. `Intermediate` `Editor's pick`
 
@@ -205,11 +203,10 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 | ChatGPT | https://chatgpt.com/ | Free tier + paid |
 | Google Gemini | https://gemini.google.com/ | Strong free multimodal |
 | Claude | https://claude.ai/ | Free tier available |
-| Microsoft Copilot | https://copilot.microsoft.com/ | Free assistant in Edge/Windows |
+| Microsoft Copilot | https://copilot.com/ | Free assistant in Edge/Windows |
 | Perplexity | https://www.perplexity.ai/ | Search-grounded answers |
 | Cursor | https://cursor.com/ | AI-first code editor |
 | GitHub Copilot | https://github.com/features/copilot | Free for eligible students / OSS |
-| Continue | https://www.continue.dev/ | Open-source coding assistant |
 
 ## Free freemium LLM APIs
 * [GroqCloud](https://console.groq.com/): Very fast OpenAI-compatible inference. `Beginner` `Editor's pick`
@@ -224,19 +221,19 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [Ollama](https://ollama.com/): Run LLMs locally with a simple CLI. `Beginner` `Editor's pick`
 * [LM Studio](https://lmstudio.ai/): Desktop UI for local models. `Beginner`
 * [GPT4All](https://www.nomic.ai/gpt4all): Local chat on consumer hardware. `Beginner`
-* [llama.cpp](https://github.com/ggerganov/llama.cpp): Efficient C/C++ LLM inference. `Intermediate` `Editor's pick`
+* [llama.cpp](https://github.com/ggml-org/llama.cpp): Efficient C/C++ LLM inference. `Intermediate` `Editor's pick`
 * [Open WebUI](https://github.com/open-webui/open-webui): ChatGPT-like UI for Ollama / OpenAI APIs. `Beginner`
 * [Jan](https://jan.ai/): Offline-first desktop AI. `Beginner`
 * [vLLM](https://github.com/vllm-project/vllm): High-throughput serving engine. `Advanced`
 * [Hugging Face Transformers](https://huggingface.co/docs/transformers): The Python model library. `Intermediate` `Editor's pick`
 
 ## Frameworks and orchestration
-* [LangChain](https://python.langchain.com/): Popular LLM application framework. `Intermediate`
+* [LangChain](https://docs.langchain.com/oss/python/langchain/overview): Popular LLM application framework. `Intermediate`
 * [LlamaIndex](https://www.llamaindex.ai/): RAG / data agents. `Intermediate`
 * [Haystack](https://haystack.deepset.ai/): Production NLP/RAG pipelines. `Intermediate`
 * [DSPy](https://dspy.ai/): Programmatic prompting and optimization. `Advanced`
 * [Instructor](https://python.useinstructor.com/): Structured LLM outputs. `Intermediate`
-* [PydanticAI](https://ai.pydantic.dev/): Type-safe agent framework. `Intermediate`
+* [PydanticAI](https://pydantic.dev/docs/ai/overview/): Type-safe agent framework. `Intermediate`
 * [LiteLLM](https://docs.litellm.ai/): Unified API across 100+ providers. `Intermediate`
 
 ## Embeddings and vector databases
@@ -252,7 +249,7 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [Hugging Face Hub](https://huggingface.co/): Models, datasets, Spaces. `Beginner` `Editor's pick`
 * [Hugging Face Datasets](https://huggingface.co/docs/datasets): Dataset loading library. `Beginner`
 * [TensorFlow Datasets](https://www.tensorflow.org/datasets): Ready-to-use TF datasets. `Beginner`
-* [Papers With Code](https://paperswithcode.com/): SOTA papers with implementations. `Intermediate` `Editor's pick`
+* [Hugging Face Trending Papers](https://huggingface.co/papers/trending): Trending AI papers; the page Papers With Code now redirects to. `Intermediate`
 * [EleutherAI](https://www.eleuther.ai/): Open research org (GPT-NeoX, evals). `Advanced`
 * [LAION](https://laion.ai/): Large open image-text datasets. `Advanced`
 * [Common Crawl](https://commoncrawl.org/): Open web crawl corpus. `Advanced`
@@ -265,7 +262,7 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [Google Colab](https://colab.research.google.com/): Free GPU notebooks in the browser. `Beginner` `Editor's pick`
 * [Kaggle Notebooks](https://www.kaggle.com/code): Free notebooks + GPUs + datasets. `Beginner`
 * [Hugging Face Spaces](https://huggingface.co/spaces): Host demos for free. `Beginner`
-* [Weights and Biases Reports / gallery](https://wandb.ai/fully-connected): Public ML write-ups. `Intermediate`
+* [Weights and Biases Reports / gallery](https://forge.coreweave.com/forge-reports): Public ML write-ups. `Intermediate`
 * [LeetCode](https://leetcode.com/): Algorithms practice (useful for ML interviews). `Beginner`
 * [NeetCode](https://neetcode.io/): Curated coding interview paths. `Beginner`
 * [Lightning AI Studios](https://lightning.ai/): Cloud studios for PyTorch Lightning. `Intermediate`
@@ -288,7 +285,7 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [EleutherAI Discord](https://discord.gg/eleutherai): Open ML research community. `Advanced`
 * [PyTorch Forums](https://discuss.pytorch.org/): Official PyTorch Q&A. `Beginner`
 * [Latent Space community](https://www.latent.space/): AI eng podcast and community hub. `Intermediate`
-* [AI Engineer](https://www.aicamp.so/): Events and community for AI builders. `Intermediate`
+* [AI Engineer](https://ai.engineer/): Conferences and recorded talks for AI builders. `Intermediate`
 * [LangChain Discord](https://discord.gg/langchain): LangChain community. `Intermediate`
 
 ---
