@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   link-check:
@@ -28,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r scripts/requirements.txt
 
-      - name: Check and repair links
+      - name: Check links and suggest repairs
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: openai/gpt-oss-120b
@@ -38,44 +39,14 @@ jobs:
           REPO_URL: https://github.com/mohabdelkarim/awesome-ai-resources
         run: python scripts/check_and_repair_links.py
 
-      - name: Commit repairs as repository owner
+      - name: Publish report and propose repairs
         env:
+          GH_TOKEN: ${{ github.token }}
           GIT_AUTHOR_NAME: MOHAbdelkarim
           GIT_AUTHOR_EMAIL: mohaabdelkarim2@gmail.com
           GIT_COMMITTER_NAME: MOHAbdelkarim
           GIT_COMMITTER_EMAIL: mohaabdelkarim2@gmail.com
-        run: |
-          set -euo pipefail
-
-          git config user.name "${GIT_AUTHOR_NAME}"
-          git config user.email "${GIT_AUTHOR_EMAIL}"
-
-          if git diff --quiet && git diff --cached --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-
-          # A new date alone is not worth a commit, except once every 4 weeks:
-          # GitHub disables cron in public repos after 60 days without activity.
-          last=$(git log -1 --format=%ct -- link-health-report.md)
-          age_days=$(( ($(date +%s) - ${last:-0}) / 86400 ))
-          if git diff --quiet -I '^# Link report:' && [ "$age_days" -lt 28 ]; then
-            echo "Results unchanged; skipping date-only commit."
-            exit 0
-          fi
-
-          repaired=$(grep -c 'Status: `repaired`' link-health-report.md || true)
-          unresolved=$(grep -c 'Status: `unresolved`' link-health-report.md || true)
-          if [ "$repaired" -gt 0 ]; then
-            subject="fix: repair ${repaired} dead links (weekly link check)"
-          else
-            subject="chore: update link check report"
-          fi
-
-          git add README.md link-health-report.md
-          git commit -m "$subject" -m "Unresolved: ${unresolved}. See link-health-report.md."
-
-          git push
+        run: bash scripts/publish_link_check.sh
 
       - name: Slack weekly summary
         if: success()
@@ -83,11 +54,11 @@ jobs:
           SLACK_WEBHOOK_CONTENT: ${{ secrets.SLACK_WEBHOOK_CONTENT }}
         run: |
           if [ -z "$SLACK_WEBHOOK_CONTENT" ]; then exit 0; fi
-          repaired=$(grep -c 'Status: `repaired`' link-health-report.md || true)
+          suggested=$(grep -c 'Status: `suggested`' link-health-report.md || true)
           unresolved=$(grep -c 'Status: `unresolved`' link-health-report.md || true)
           python scripts/slack_notify.py --digest \
             --title "awesome-ai-resources link check" \
-            --text "$(printf 'Repaired: %s\nUnresolved: %s\nReport: link-health-report.md' "$repaired" "$unresolved")" \
+            --text "$(printf 'Suggested: %s\nUnresolved: %s\nReport: link-health-report.md' "$suggested" "$unresolved")" \
             --webhook-env SLACK_WEBHOOK_CONTENT
 
       - name: Notify Slack on failure
