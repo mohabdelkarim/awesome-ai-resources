@@ -31,7 +31,8 @@ jobs:
       - name: Check and repair links
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL: llama-3.3-70b-versatile
+          GROQ_MODEL: openai/gpt-oss-120b
+          GITHUB_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           REPO_URL: https://github.com/mohabdelkarim/awesome-ai-resources
@@ -54,18 +55,25 @@ jobs:
             exit 0
           fi
 
-          repaired=$(grep -c 'Status: `repaired`' link-health-report.md 2>/dev/null || true)
-          unresolved=$(grep -c 'Status: `unresolved`' link-health-report.md 2>/dev/null || true)
-          repaired=${repaired:-0}
-          unresolved=${unresolved:-0}
+          # A new date alone is not worth a commit, except once every 4 weeks:
+          # GitHub disables cron in public repos after 60 days without activity.
+          last=$(git log -1 --format=%ct -- link-health-report.md)
+          age_days=$(( ($(date +%s) - ${last:-0}) / 86400 ))
+          if git diff --quiet -I '^# Link report:' && [ "$age_days" -lt 28 ]; then
+            echo "Results unchanged; skipping date-only commit."
+            exit 0
+          fi
+
+          repaired=$(grep -c 'Status: `repaired`' link-health-report.md || true)
+          unresolved=$(grep -c 'Status: `unresolved`' link-health-report.md || true)
+          if [ "$repaired" -gt 0 ]; then
+            subject="fix: repair ${repaired} dead links (weekly link check)"
+          else
+            subject="chore: update link check report"
+          fi
 
           git add README.md link-health-report.md
-          git commit -m "$(cat <<EOF
-          fix: repair ${repaired} dead links (weekly link check)
-
-          Unresolved: ${unresolved}. See link-health-report.md.
-          EOF
-          )"
+          git commit -m "$subject" -m "Unresolved: ${unresolved}. See link-health-report.md."
 
           git push
 
@@ -75,23 +83,19 @@ jobs:
           SLACK_WEBHOOK_CONTENT: ${{ secrets.SLACK_WEBHOOK_CONTENT }}
         run: |
           if [ -z "$SLACK_WEBHOOK_CONTENT" ]; then exit 0; fi
-          repaired=$(grep -c 'Status: `repaired`' link-health-report.md 2>/dev/null || echo 0)
-          unresolved=$(grep -c 'Status: `unresolved`' link-health-report.md 2>/dev/null || echo 0)
+          repaired=$(grep -c 'Status: `repaired`' link-health-report.md || true)
+          unresolved=$(grep -c 'Status: `unresolved`' link-health-report.md || true)
           python scripts/slack_notify.py --digest \
             --title "awesome-ai-resources link check" \
-            --text "Repaired: ${repaired}\nUnresolved: ${unresolved}\nReport: link-health-report.md" \
+            --text "$(printf 'Repaired: %s\nUnresolved: %s\nReport: link-health-report.md' "$repaired" "$unresolved")" \
             --webhook-env SLACK_WEBHOOK_CONTENT
 
       - name: Notify Slack on failure
         if: failure()
-        uses: slackapi/slack-github-action@v4.0.0
-        with:
-          webhook: ${{ secrets.SLACK_WEBHOOK_ALERTS }}
-          webhook-type: incoming-webhook
-          payload: |
-            text: "CI failed: ${{ github.repository }} / ${{ github.workflow }}"
-            blocks:
-              - type: section
-                text:
-                  type: mrkdwn
-                  text: "*${{ github.repository }}* — `${{ github.workflow }}` failed\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View run>"
+        env:
+          SLACK_WEBHOOK_ALERTS: ${{ secrets.SLACK_WEBHOOK_ALERTS }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python scripts/slack_notify.py \
+            --text "CI failed: ${GITHUB_REPOSITORY} / ${GITHUB_WORKFLOW} ${RUN_URL}" \
+            --webhook-env SLACK_WEBHOOK_ALERTS

@@ -49,9 +49,9 @@ def main() -> int:
         failures += 1
     else:
         payload = {
-            "model": os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
+            "model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
             "messages": [{"role": "user", "content": "Reply with exactly: pong"}],
-            "max_tokens": 8,
+            "max_tokens": 256,
             "temperature": 0,
         }
         req = urllib.request.Request(
