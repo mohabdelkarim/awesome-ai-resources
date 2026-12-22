@@ -362,7 +362,7 @@ def main() -> int:
                         new_url=suggestion,
                         title=result.ref.text,
                         line=result.ref.line,
-                        reason=f"Replaced after original failure: {err}",
+                        reason=f"Suggested after original failure: {err}",
                         status="suggested",
                     )
                 )
