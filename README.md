@@ -6,7 +6,6 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <img src="https://img.shields.io/badge/resources-100%2B-1a4d3e?style=flat-square" alt="100+ resources">
   <img src="https://img.shields.io/badge/links-verified%20weekly-3dd6c6?style=flat-square" alt="Links verified weekly">
-  <img src="https://img.shields.io/badge/license-MIT-f0c75e?style=flat-square" alt="MIT License">
   <img src="https://img.shields.io/github/last-commit/mohabdelkarim/awesome-ai-resources?style=flat-square&label=last%20update" alt="Last update">
 </p>
 
@@ -24,7 +23,7 @@ Built for:
 
 ### How this differs from other awesome AI lists
 
-Most lists dump links alphabetically. This one is a **learning roadmap** (Foundations → ML → Deep Learning → NLP/LLMs → Agents/RAG → Build), tags difficulty on every entry, and **auto checks links every Thursday** so dead URLs get repaired or flagged.
+Most lists dump links alphabetically. This one is a **learning roadmap** (Foundations → ML → Deep Learning → NLP/LLMs → Agents/RAG → Build), tags difficulty on every entry, and **auto checks links every Thursday** so dead, moved and archived resources get flagged. Every stage also says what you need first and what to build before moving on.
 
 ---
 
@@ -33,7 +32,7 @@ Most lists dump links alphabetically. This one is a **learning roadmap** (Founda
 1. Follow the path: **Foundations > ML > Deep Learning > NLP/LLMs > Agents and RAG > Build**
 2. Pick one track at a time; you do **not** need every link
 3. Prefer official / open content (no paywalled dumps, no shady mirrors)
-4. Links are auto checked **every Thursday**; broken ones are repaired or flagged
+4. Links are auto checked **every Thursday**; broken, moved or archived ones are flagged for review
 
 ---
 
@@ -68,6 +67,12 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 
 ## Foundations: Python, math and ML basics
 
+> **Before you start:** nothing, only a computer and some patience.
+>
+> **Start here:** CS50 Introduction to Programming with Python (official pace: 9 weeks, 3 to 9 hours a week).
+>
+> **Build this before moving on:** a script that loads a CSV, computes the mean and spread of each column by hand, and plots one relationship.
+
 ### Python for AI
 * [Python.org official tutorial](https://docs.python.org/3/tutorial/): Canonical language tour. `Beginner`
 * [Real Python](https://realpython.com/): Practical Python articles and guides. `Beginner`
@@ -78,19 +83,25 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [Essence of Calculus (3Blue1Brown)](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr): Derivatives and integrals the geometric way. `Beginner`
 * [Mathematics for Machine Learning (Imperial / Coursera free audit)](https://www.coursera.org/specializations/mathematics-machine-learning): Linear algebra, multivariate calculus, PCA. `Intermediate`
 * [Immersive Linear Algebra](https://immersivemath.com/ila/index.html): Interactive free linear algebra book. `Beginner`
-* [StatQuest with Josh Starmer](https://www.youtube.com/@statquest): Clear stats/ML explainers. `Beginner` `Editor's pick`
+* [StatQuest with Josh Starmer](https://www.youtube.com/@statquest): Clear stats/ML explainers. `Beginner`
 
 ### First ML overview
 * [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course): Free structured ML intro from Google. `Beginner` `Editor's pick`
-* [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/): Top-down deep learning for practitioners. `Beginner` `Editor's pick`
+* [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/): Top-down deep learning for practitioners. `Beginner`
 * [Elements of AI](https://www.elementsofai.com/): Non-technical AI literacy course. `Beginner`
 
 ---
 
 ## Machine learning
 
+> **Before you start:** comfortable Python, basic algebra and statistics.
+>
+> **Start here:** An Introduction to Statistical Learning or the Machine Learning Specialization (official pace for the specialization: 2 months, 10 hours a week).
+>
+> **Build this before moving on:** a model on a Kaggle dataset, compared with a simple baseline on held out data, plus a short note on where it fails.
+
 ### Courses
-* [Andrew Ng Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction): Classic supervised/unsupervised foundations (audit free). `Beginner` `Editor's pick`
+* [Andrew Ng Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction): Classic supervised/unsupervised foundations (audit free). `Beginner`
 * [MIT 6.036 Introduction to Machine Learning](https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/about): Rigorous undergrad ML. `Intermediate`
 * [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html): Definitive classical ML library docs. `Beginner`
 * [Kaggle Learn](https://www.kaggle.com/learn): Short free micro-courses with notebooks. `Beginner`
@@ -109,20 +120,26 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 
 ## Deep learning
 
+> **Before you start:** Python, derivatives and matrix multiplication.
+>
+> **Start here:** Neural Networks: Zero to Hero. For a longer structured route, the Deep Learning Specialization runs 3 months at 10 hours a week.
+>
+> **Build this before moving on:** a small neural network from scratch in NumPy, then the same network in PyTorch, with matching results.
+
 ### Courses
 * [Neural Networks: Zero to Hero (Andrej Karpathy)](https://karpathy.ai/zero-to-hero.html): Build neural nets and GPT pieces from scratch. `Intermediate` `Editor's pick`
 * [DeepLearning.AI Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning): CNNs, RNNs, sequence models (audit free). `Intermediate`
 * [Stanford CS231n](https://cs231n.stanford.edu/): Computer vision classic course. `Advanced`
-* [MIT 6.S191 Introduction to Deep Learning](https://introtodeeplearning.com/): Short, intense DL intro with labs. `Intermediate` `Editor's pick`
+* [MIT 6.S191 Introduction to Deep Learning](https://introtodeeplearning.com/): Short, intense DL intro with labs. `Intermediate`
 * [NYU Deep Learning (Yann LeCun)](https://atcold.github.io/NYU-DLSP21/): Free course materials and notebooks. `Advanced`
 
 ### Frameworks and docs
-* [PyTorch Tutorials](https://docs.pytorch.org/tutorials/): Official beginner to advanced tutorials. `Beginner` `Editor's pick`
+* [PyTorch Tutorials](https://docs.pytorch.org/tutorials/): Official beginner to advanced tutorials. `Beginner`
 * [TensorFlow Tutorials](https://www.tensorflow.org/tutorials): Official Keras/TF learning path. `Beginner`
 * [JAX Documentation](https://docs.jax.dev/en/latest/): Composable NumPy + autodiff. `Advanced`
 
 ### Free books
-* [Deep Learning Book (Goodfellow, Bengio, Courville)](https://www.deeplearningbook.org/): Free online deep learning textbook. `Advanced` `Editor's pick`
+* [Deep Learning Book (Goodfellow, Bengio, Courville)](https://www.deeplearningbook.org/): Free online deep learning textbook. `Advanced`
 * [Dive into Deep Learning](https://d2l.ai/): Interactive free book with code (PyTorch/MXNet/JAX). `Intermediate` `Editor's pick`
 * [Neural Networks and Deep Learning (Nielsen)](https://neuralnetworksanddeeplearning.com/): Friendly free online book. `Beginner`
 
@@ -130,20 +147,26 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 
 ## NLP and LLMs
 
+> **Before you start:** PyTorch basics and one trained network of your own.
+>
+> **Start here:** Hugging Face LLM Course (official pace: one chapter a week, 6 to 8 hours each).
+>
+> **Build this before moving on:** a fine tuned text classifier published on the Hugging Face Hub with a clear model card.
+
 ### Courses
 * [Hugging Face LLM Course](https://huggingface.co/learn/llm-course): Transformers, tokenizers, fine-tuning. `Intermediate` `Editor's pick`
 * [Stanford CS224n NLP with Deep Learning](https://web.stanford.edu/class/cs224n/): Foundational NLP course. `Advanced`
-* [DeepLearning.AI Generative AI courses](https://www.deeplearning.ai/courses/): Short free GenAI / LLM courses. `Beginner` `Editor's pick`
+* [DeepLearning.AI Generative AI courses](https://www.deeplearning.ai/courses/): Short free GenAI / LLM courses. `Beginner`
 * [LangChain Academy](https://academy.langchain.com/): Free courses on LangChain and LangGraph. `Intermediate`
 
 ### Prompting and LLM engineering
 * [OpenAI Prompt Engineering Guide](https://developers.openai.com/api/docs/guides/prompt-engineering): Official prompting patterns. `Beginner`
 * [Anthropic Prompt Engineering Overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview): Claude-focused prompting. `Beginner`
-* [Prompt Engineering Guide](https://www.promptingguide.ai/): Community-maintained prompting encyclopedia. `Beginner` `Editor's pick`
+* [Prompt Engineering Guide](https://www.promptingguide.ai/): Community-maintained prompting encyclopedia. `Beginner`
 * [OpenAI Cookbook](https://developers.openai.com/cookbook): Practical LLM recipes and notebooks. `Intermediate`
 
 ### Papers and reading lists
-* [Attention Is All You Need](https://arxiv.org/abs/1706.03762): The Transformer paper. `Advanced` `Editor's pick`
+* [Attention Is All You Need](https://arxiv.org/abs/1706.03762): The Transformer paper. `Advanced`
 * [BERT](https://arxiv.org/abs/1810.04805): Bidirectional pretraining breakthrough. `Advanced`
 * [GPT-3 / Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165): Scaling and in-context learning. `Advanced`
 * [Illustrated Transformer (Jay Alammar)](https://jalammar.github.io/illustrated-transformer/): Best visual explainer. `Beginner` `Editor's pick`
@@ -151,6 +174,12 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 ---
 
 ## Agents and RAG
+
+> **Before you start:** Python and basic knowledge of how LLMs work.
+>
+> **Start here:** Hugging Face Agents Course (official pace: one chapter a week, 3 to 4 hours each).
+>
+> **Build this before moving on:** a question answering app over your own documents, with 20 test questions that you score by hand.
 
 ### Courses and guides
 * [Hugging Face Agents Course](https://huggingface.co/learn/agents-course): Build agents end-to-end, free. `Intermediate` `Editor's pick`
@@ -166,13 +195,19 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/): Microsoft orchestration SDK. `Intermediate`
 
 ### Evaluation and safety
-* [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/): Security risks for LLM apps. `Intermediate` `Editor's pick`
+* [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/): Security risks for LLM apps. `Intermediate`
 * [Anthropic Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents): Practical agent design notes. `Intermediate` `Editor's pick`
 * [RAGAS](https://docs.ragas.io/): RAG evaluation framework. `Intermediate`
 
 ---
 
 ## Specialize and build
+
+> **Before you start:** one finished project from an earlier stage.
+>
+> **Start here:** Made With ML.
+>
+> **Build this before moving on:** one earlier project deployed as a public demo, with a README covering the problem, results and limits.
 
 ### Computer vision
 * [Hugging Face Computer Vision Course](https://huggingface.co/learn/computer-vision-course): Free CV with transformers/diffusers. `Intermediate`
@@ -191,7 +226,7 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 
 ### Careers and interviews
 * [Machine Learning Interview (khangich)](https://github.com/khangich/machine-learning-interview): Curated ML system design and interview notes. `Intermediate`
-* [Chip Huyen ML interviews and systems](https://huyenchip.com/): Essays on ML systems and careers. `Intermediate` `Editor's pick`
+* [Chip Huyen ML interviews and systems](https://huyenchip.com/): Essays on ML systems and careers. `Intermediate`
 
 ---
 
@@ -209,8 +244,8 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 | GitHub Copilot | https://github.com/features/copilot | Free for eligible students / OSS |
 
 ## Free freemium LLM APIs
-* [GroqCloud](https://console.groq.com/): Very fast OpenAI-compatible inference. `Beginner` `Editor's pick`
-* [Google AI Studio (Gemini API)](https://aistudio.google.com/): Free Gemini API key tier. `Beginner` `Editor's pick`
+* [GroqCloud](https://console.groq.com/): Very fast OpenAI-compatible inference. `Beginner`
+* [Google AI Studio (Gemini API)](https://aistudio.google.com/): Free Gemini API key tier. `Beginner`
 * [OpenRouter](https://openrouter.ai/): Multi-model router with free models. `Beginner`
 * [Together AI](https://www.together.ai/): Open-model inference (free credits). `Intermediate`
 * [Fireworks AI](https://fireworks.ai/): Fast inference for open models. `Intermediate`
@@ -221,11 +256,11 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [Ollama](https://ollama.com/): Run LLMs locally with a simple CLI. `Beginner` `Editor's pick`
 * [LM Studio](https://lmstudio.ai/): Desktop UI for local models. `Beginner`
 * [GPT4All](https://www.nomic.ai/gpt4all): Local chat on consumer hardware. `Beginner`
-* [llama.cpp](https://github.com/ggml-org/llama.cpp): Efficient C/C++ LLM inference. `Intermediate` `Editor's pick`
+* [llama.cpp](https://github.com/ggml-org/llama.cpp): Efficient C/C++ LLM inference. `Intermediate`
 * [Open WebUI](https://github.com/open-webui/open-webui): ChatGPT-like UI for Ollama / OpenAI APIs. `Beginner`
 * [Jan](https://jan.ai/): Offline-first desktop AI. `Beginner`
 * [vLLM](https://github.com/vllm-project/vllm): High-throughput serving engine. `Advanced`
-* [Hugging Face Transformers](https://huggingface.co/docs/transformers): The Python model library. `Intermediate` `Editor's pick`
+* [Hugging Face Transformers](https://huggingface.co/docs/transformers): The Python model library. `Intermediate`
 
 ## Frameworks and orchestration
 * [LangChain](https://docs.langchain.com/oss/python/langchain/overview): Popular LLM application framework. `Intermediate`
@@ -240,10 +275,10 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [Chroma](https://www.trychroma.com/): Developer-friendly vector DB. `Beginner`
 * [Qdrant](https://qdrant.tech/): Vector search engine (open-source + cloud). `Intermediate`
 * [Weaviate](https://weaviate.io/): Open-source vector database. `Intermediate`
-* [pgvector](https://github.com/pgvector/pgvector): Vector extension for Postgres. `Intermediate` `Editor's pick`
+* [pgvector](https://github.com/pgvector/pgvector): Vector extension for Postgres. `Intermediate`
 * [FAISS](https://github.com/facebookresearch/faiss): Similarity search library from Meta. `Advanced`
 * [Pinecone](https://www.pinecone.io/): Managed vector DB (free tier). `Beginner`
-* [sentence-transformers](https://www.sbert.net/): Easy embedding models. `Beginner` `Editor's pick`
+* [sentence-transformers](https://www.sbert.net/): Easy embedding models. `Beginner`
 
 ## Datasets and model hubs
 * [Hugging Face Hub](https://huggingface.co/): Models, datasets, Spaces. `Beginner` `Editor's pick`
@@ -269,18 +304,18 @@ See [contributing.md](contributing.md) for how to suggest or add resources.
 * [Modal](https://modal.com/): Serverless GPUs for experiments (free credits). `Intermediate`
 
 ## Newsletters and reading
-* [The Batch (DeepLearning.AI)](https://www.deeplearning.ai/the-batch/): Weekly AI news from Andrew Ng's team. `Beginner` `Editor's pick`
+* [The Batch (DeepLearning.AI)](https://www.deeplearning.ai/the-batch/): Weekly AI news from Andrew Ng's team. `Beginner`
 * [Import AI (Jack Clark)](https://importai.substack.com/): Research and policy oriented AI newsletter. `Intermediate`
 * [TLDR AI](https://tldr.tech/ai): Short daily AI digest. `Beginner`
 * [AlphaSignal](https://alphasignal.ai/): ML research and tooling highlights. `Intermediate`
 * [SemiAnalysis](https://www.semianalysis.com/): AI infra / semiconductor analysis (mixed free). `Advanced`
-* [Distill](https://distill.pub/): Visual ML explainers (classic archive). `Intermediate` `Editor's pick`
-* [Lil'Log (Lilian Weng)](https://lilianweng.github.io/): Deep dives on RL, agents, LLMs. `Advanced` `Editor's pick`
+* [Distill](https://distill.pub/): Visual ML explainers (classic archive). `Intermediate`
+* [Lil'Log (Lilian Weng)](https://lilianweng.github.io/): Deep dives on RL, agents, LLMs. `Advanced`
 * [Simon Willison's Weblog](https://simonwillison.net/): Practical LLM engineering notes. `Intermediate` `Editor's pick`
 
 ## Communities and forums
 * [r/MachineLearning](https://www.reddit.com/r/MachineLearning/): Large research/discussion subreddit. `Intermediate`
-* [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/): Local models, quantization, tooling. `Intermediate` `Editor's pick`
+* [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/): Local models, quantization, tooling. `Intermediate`
 * [Hugging Face Discord](https://discord.com/invite/hugging-face): Official HF community. `Beginner`
 * [EleutherAI Discord](https://discord.gg/eleutherai): Open ML research community. `Advanced`
 * [PyTorch Forums](https://discuss.pytorch.org/): Official PyTorch Q&A. `Beginner`
@@ -296,7 +331,7 @@ See [contributing.md](contributing.md). Quick rules:
 
 1. Resource must be **free or meaningfully freemium** and **legal** to access
 2. Prefer official docs, open textbooks, reputable courses, and maintained repos
-3. Add a one line description + difficulty marker (`Beginner` / `Intermediate` / `Advanced`, optional `Editor's pick`)
+3. Add a one line description + difficulty marker (`Beginner` / `Intermediate` / `Advanced`)
 4. Place it in the correct roadmap / tools / practice section
 5. Open a PR; weekly link checks will re-verify URLs every Thursday
 
