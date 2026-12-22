@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Weekly link check: verify README URLs, repair dead ones via Groq, notify Telegram."""
+"""Weekly link check: verify README URLs, suggest replacements via Groq, notify Telegram.
+
+Replacements are written to the local README.md. The workflow publishes them on a
+separate branch for review; they never go straight to main.
+"""
 
 from __future__ import annotations
 
@@ -37,7 +41,7 @@ class Repair:
     title: str
     line: int
     reason: str
-    status: str  # repaired | unresolved
+    status: str  # suggested | unresolved
 
 
 def load_dotenv(path: Path) -> None:
@@ -158,7 +162,7 @@ def write_report(
         f"* Checked: **{checked}**",
         f"* Alive: **{alive}**",
         f"* Dead found: **{len(repairs)}**",
-        f"* Repaired: **{sum(1 for r in repairs if r.status == 'repaired')}**",
+        f"* Suggested: **{sum(1 for r in repairs if r.status == 'suggested')}**",
         f"* Unresolved: **{sum(1 for r in repairs if r.status == 'unresolved')}**",
         f"* Needs review: **{len(warnings)}**",
         "",
@@ -191,7 +195,7 @@ def build_telegram_message(
     warnings: list[tuple[LinkRef, str]],
     repo_url: str,
 ) -> str:
-    repaired = [r for r in repairs if r.status == "repaired"]
+    suggested = [r for r in repairs if r.status == "suggested"]
     unresolved = [r for r in repairs if r.status == "unresolved"]
     lines = [
         "Awesome AI Resources - Link Check",
@@ -199,7 +203,7 @@ def build_telegram_message(
         f"Checked: {checked}",
         f"Alive: {alive}",
         f"Dead: {len(repairs)}",
-        f"Repaired: {len(repaired)}",
+        f"Suggested: {len(suggested)}",
         f"Unresolved: {len(unresolved)}",
         f"Needs review: {len(warnings)}",
         "",
@@ -210,9 +214,9 @@ def build_telegram_message(
         lines.append("Needs review:")
         lines.extend(f"- {ref.text}: {why}" for ref, why in warnings[:10])
     if repairs:
-        if repaired:
-            lines.append("Repaired:")
-            for item in repaired[:10]:
+        if suggested:
+            lines.append("Suggested:")
+            for item in suggested[:10]:
                 lines.append(f"- {item.title}")
                 lines.append(f"  {item.old_url} -> {item.new_url}")
         if unresolved:
@@ -359,10 +363,10 @@ def main() -> int:
                         title=result.ref.text,
                         line=result.ref.line,
                         reason=f"Replaced after original failure: {err}",
-                        status="repaired",
+                        status="suggested",
                     )
                 )
-                print(f"Repaired: {result.ref.url} -> {suggestion}")
+                print(f"Suggested: {result.ref.url} -> {suggestion}")
 
             if updated != markdown:
                 readme_path.write_text(updated, encoding="utf-8")
