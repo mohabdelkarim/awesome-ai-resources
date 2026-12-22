@@ -5,10 +5,13 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import json
+import os
 import re
 import ssl
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,6 +25,10 @@ USER_AGENT = (
 
 # Treat rate-limits / soft blocks as "alive" (host is reachable).
 SOFT_OK_STATUSES = {401, 403, 429}
+
+GITHUB_REPO_RE = re.compile(r"https://github\.com/((?!features/)[^/\s#?]+/[^/\s#?]+)/?$")
+# Short links that redirect to another domain by design.
+EXPECTED_REDIRECT_HOSTS = {"awesome.re", "discord.gg"}
 
 
 def ssl_context() -> ssl.SSLContext:
@@ -46,6 +53,7 @@ class CheckResult:
     ok: bool
     status: int | None
     error: str | None
+    final_url: str | None = None
 
 
 def repo_root() -> Path:
@@ -83,7 +91,13 @@ def check_url(ref: LinkRef, timeout: float = 20.0) -> CheckResult:
             with urllib.request.urlopen(request, timeout=timeout, context=context) as response:
                 status = getattr(response, "status", None) or response.getcode()
                 if 200 <= int(status) < 400:
-                    return CheckResult(ref=ref, ok=True, status=int(status), error=None)
+                    return CheckResult(
+                        ref=ref,
+                        ok=True,
+                        status=int(status),
+                        error=None,
+                        final_url=response.geturl(),
+                    )
                 # Some hosts reject HEAD; retry with GET
                 if method == "HEAD" and int(status) in {403, 405, 501}:
                     continue
@@ -108,6 +122,52 @@ def check_url(ref: LinkRef, timeout: float = 20.0) -> CheckResult:
                 continue
             return CheckResult(ref=ref, ok=False, status=None, error=str(exc))
     return CheckResult(ref=ref, ok=False, status=None, error="unreachable")
+
+
+def _site(url: str) -> str:
+    """Last two host labels: enough to tell a moved site from a www/docs hop."""
+    host = urllib.parse.urlsplit(url).hostname or ""
+    return ".".join(host.split(".")[-2:])
+
+
+def moved_warning(result: CheckResult) -> str | None:
+    """A 200 after a redirect to another site often means the resource is gone."""
+    old, new = result.ref.url, result.final_url
+    if not result.ok or not new:
+        return None
+    if urllib.parse.urlsplit(old).hostname in EXPECTED_REDIRECT_HOSTS:
+        return None
+    old_repo, new_repo = GITHUB_REPO_RE.match(old), GITHUB_REPO_RE.match(new)
+    if old_repo and new_repo and old_repo.group(1).lower() != new_repo.group(1).lower():
+        return f"repository moved to {new}"
+    if _site(old) != _site(new):
+        return f"redirects to another site: {new}"
+    return None
+
+
+def archived_warning(url: str) -> str | None:
+    """Report archived GitHub repositories; lookup errors are not warnings."""
+    match = GITHUB_REPO_RE.match(url)
+    if not match:
+        return None
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(
+        f"https://api.github.com/repos/{match.group(1)}", headers=headers
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20, context=ssl_context()) as response:
+            archived = json.loads(response.read().decode("utf-8")).get("archived")
+    except Exception as exc:  # noqa: BLE001
+        print(f"Archive lookup failed for {url}: {exc}", file=sys.stderr)
+        return None
+    return "GitHub repository is archived" if archived else None
+
+
+def review_warning(result: CheckResult) -> str | None:
+    return moved_warning(result) or (archived_warning(result.ref.url) if result.ok else None)
 
 
 def main() -> int:

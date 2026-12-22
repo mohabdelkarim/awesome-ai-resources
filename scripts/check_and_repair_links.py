@@ -16,10 +16,17 @@ from pathlib import Path
 
 # Reuse verification helpers
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from verify_links import CheckResult, LinkRef, check_url, extract_links, repo_root  # noqa: E402
+from verify_links import (  # noqa: E402
+    CheckResult,
+    LinkRef,
+    check_url,
+    extract_links,
+    repo_root,
+    review_warning,
+)
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 URL_IN_TEXT_RE = re.compile(r"https?://[^\s\"'<>)\]]+")
 
 
@@ -133,10 +140,18 @@ def groq_suggest_replacement(
 
 
 def replace_url(markdown: str, old_url: str, new_url: str) -> str:
-    return markdown.replace(old_url, new_url)
+    """Replace whole URLs only, so a site root never rewrites its deeper links."""
+    pattern = re.escape(old_url) + r"(?=[\s)\]>\"'|]|[.,;]?(?:\s|$))"
+    return re.sub(pattern, lambda _: new_url, markdown)
 
 
-def write_report(path: Path, repairs: list[Repair], checked: int, alive: int) -> None:
+def write_report(
+    path: Path,
+    repairs: list[Repair],
+    checked: int,
+    alive: int,
+    warnings: list[tuple[LinkRef, str]],
+) -> None:
     lines = [
         f"# Link report: {date.today().isoformat()}",
         "",
@@ -145,11 +160,16 @@ def write_report(path: Path, repairs: list[Repair], checked: int, alive: int) ->
         f"* Dead found: **{len(repairs)}**",
         f"* Repaired: **{sum(1 for r in repairs if r.status == 'repaired')}**",
         f"* Unresolved: **{sum(1 for r in repairs if r.status == 'unresolved')}**",
+        f"* Needs review: **{len(warnings)}**",
         "",
     ]
-    if not repairs:
+    if not repairs and not warnings:
         lines.append("All links healthy. No action needed.")
-    else:
+    if warnings:
+        lines.extend(["## Needs review", ""])
+        lines.extend(f"* L{ref.line} {ref.text}: `{ref.url}` ({why})" for ref, why in warnings)
+        lines.append("")
+    if repairs:
         lines.append("## Details")
         lines.append("")
         for repair in repairs:
@@ -168,6 +188,7 @@ def build_telegram_message(
     checked: int,
     alive: int,
     repairs: list[Repair],
+    warnings: list[tuple[LinkRef, str]],
     repo_url: str,
 ) -> str:
     repaired = [r for r in repairs if r.status == "repaired"]
@@ -180,11 +201,15 @@ def build_telegram_message(
         f"Dead: {len(repairs)}",
         f"Repaired: {len(repaired)}",
         f"Unresolved: {len(unresolved)}",
+        f"Needs review: {len(warnings)}",
         "",
     ]
-    if not repairs:
+    if not repairs and not warnings:
         lines.append("Status: all links healthy.")
-    else:
+    if warnings:
+        lines.append("Needs review:")
+        lines.extend(f"- {ref.text}: {why}" for ref, why in warnings[:10])
+    if repairs:
         if repaired:
             lines.append("Repaired:")
             for item in repaired[:10]:
@@ -253,13 +278,20 @@ def main() -> int:
         mark = "OK" if result.ok else "DEAD"
         print(f"[{mark}] L{ref.line}: {ref.url}")
 
+    warnings: list[tuple[LinkRef, str]] = []
+    for result in results:
+        why = review_warning(result)
+        if why:
+            warnings.append((result.ref, why))
+            print(f"[REVIEW] L{result.ref.line}: {result.ref.url} ({why})")
+
     dead = [r for r in results if not r.ok]
     alive_count = len(results) - len(dead)
     repairs: list[Repair] = []
     exit_code = 0
 
     if not dead:
-        write_report(report_path, repairs, len(results), alive_count)
+        write_report(report_path, repairs, len(results), alive_count, warnings)
         print("No dead links.")
     else:
         api_key = os.environ.get("GROQ_API_KEY", "").strip()
@@ -276,7 +308,7 @@ def main() -> int:
                         status="unresolved",
                     )
                 )
-            write_report(report_path, repairs, len(results), alive_count)
+            write_report(report_path, repairs, len(results), alive_count, warnings)
             exit_code = 1
         else:
             updated = markdown
@@ -336,13 +368,14 @@ def main() -> int:
                 readme_path.write_text(updated, encoding="utf-8")
                 print("README.md updated.")
 
-            write_report(report_path, repairs, len(results), alive_count)
+            write_report(report_path, repairs, len(results), alive_count, warnings)
             print(f"Wrote {report_path.name}")
 
     message = build_telegram_message(
         checked=len(results),
         alive=alive_count,
         repairs=repairs,
+        warnings=warnings,
         repo_url=repo_url,
     )
     send_telegram_message(message)
