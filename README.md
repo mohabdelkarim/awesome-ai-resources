@@ -51,6 +51,7 @@ No background needed. Start with CS50's Python course, which runs 9 weeks at 3 t
 * [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course): Free structured ML intro from Google. `Beginner` `Editor's pick`
 * [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/): Top-down deep learning for practitioners. `Beginner`
 * [Elements of AI](https://www.elementsofai.com/): Non-technical AI literacy course. `Beginner`
+* [Free AI Course by Yaakov Tzedek](https://tzedek.me/free-ai-course): Free course for learning to use AI. `Beginner`
 
 ### Machine learning
 
