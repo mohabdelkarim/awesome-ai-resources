@@ -24,6 +24,8 @@ Thanks for helping keep this list high-signal and trustworthy.
    * [Name](https://example.com/): Short description ending with a period. `Beginner`
    ```
 
+   If only part of it is free, say which part. Do not describe a free trial or a preview as free.
+
 4. Difficulty markers: `Beginner` · `Intermediate` · `Advanced` (`Editor's pick` is chosen by the maintainer)
 5. Open a pull request using the PR template
 
@@ -41,4 +43,4 @@ Open an issue with the **Resource suggestion** template if you prefer maintainer
 
 ## Link health
 
-URLs are auto-checked every Thursday. Broken, moved and archived links are listed in `link-health-report.md`. Suggested replacements are reviewed by the maintainer before they reach the list.
+URLs are auto-checked every Thursday. Broken, moved and archived links are listed in `link-health-report.md`, along with links that block the script and need a look in a browser. Suggested replacements are reviewed by the maintainer before they reach the list.
