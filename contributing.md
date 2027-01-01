@@ -7,27 +7,43 @@ Thanks for helping keep this list high-signal and trustworthy.
 * Resources that are **free or meaningfully freemium** and **legal** to access
 * Official docs, open textbooks, reputable courses, and maintained repos
 * Links that fit a clear spot on the learning roadmap or in Tools / Practice
+* Resources in English. Other languages may come later
 
 ## What does not belong
 
 * Paywalled ebook dumps, cracked PDFs, or shady mirrors
 * Duplicate entries of something already listed
 * Pure marketing pages with no learning value
+* Tools for work or for studying other subjects. The list is for learning and building AI
 
 ## How to add a resource
 
 1. Fork the repo and create a branch
-2. Add the entry in the correct section of `README.md`
+2. Add the entry to the right section of [data/resources.yml](data/resources.yml). `README.md` is generated from it, so do not edit it by hand
 3. Use this format:
 
-   ```markdown
-   * [Name](https://example.com/): Short description ending with a period. `Beginner`
+   ```yaml
+   - id: example-course
+     name: "Example Course"
+     url: https://example.com/
+     description: "Short description ending with a full stop."
+     level: beginner
+     access: free
+     requires: [python]
    ```
 
-   If only part of it is free, say which part. Do not describe a free trial or a preview as free.
+4. Pick the values from the list at the top of the file. `access` is what a reader can use without paying, and a free trial counts as `preview`. Leave out `pick`, which is chosen by the maintainer
+5. Rebuild the README and run the tests:
 
-4. Difficulty markers: `Beginner` · `Intermediate` · `Advanced` (`Editor's pick` is chosen by the maintainer)
-5. Open a pull request using the PR template
+   ```bash
+   pip install -r scripts/requirements.txt
+   python scripts/build_readme.py
+   python -m unittest discover -s scripts -p "test_*.py"
+   ```
+
+6. Open a pull request using the PR template
+
+If you cannot run Python, change only `data/resources.yml` and say so in the pull request. The README check will fail until the maintainer rebuilds it.
 
 ## Your own project
 

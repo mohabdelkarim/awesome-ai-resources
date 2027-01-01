@@ -1,0 +1,1173 @@
+# The list behind README.md. Edit this file, then run: python scripts/build_readme.py
+#
+# level:    beginner | intermediate | advanced
+# access:   free         all of the material is free
+#           open-source  software you can run yourself for free
+#           free-tier    a hosted service with a free plan or free allowance
+#           partly-free  useful free material, the rest is paid
+#           preview      only a sample is free
+# requires: what to know first. Leave it empty if nothing is needed.
+#           programming | python | math | ml | deep-learning | llm
+# pick:     editor's pick, chosen by the maintainer
+
+paths:
+  - id: zero-cost
+    title: "Learn AI with $0"
+    checked: 2027-01-01
+    text: "A full route from no experience to a working AI app. No step needs a payment, a credit card, a paid API key or your own GPU. You need a computer with a browser, and for the last step about 8 GB of memory and 10 GB of free disk space. Access was checked on the official pages on {checked}."
+    steps:
+      - title: "Learn Python"
+        resources: [cs50p]
+        text: "Everything runs in the browser. A free edX account is needed only to submit your work, and you can skip the paid certificate."
+      - title: "Learn Git"
+        resources: [pro-git]
+        text: "Read the first three chapters, then put your CS50 project on a free GitHub account."
+      - title: "Work with data"
+        resources: [pandas-tutorials, sqlbolt]
+        text: "Clean one real CSV file and plot what you find."
+      - title: "Get the math you need"
+        resources: [essence-of-linear-algebra, essence-of-calculus]
+        text: "Watch both series. You can return to them whenever a later step feels unclear."
+      - title: "Train your first models"
+        resources: [google-ml-crash-course, islp]
+        text: "The crash course exercises run in Google Colab. Use the free PDF of the book when you want more depth."
+      - title: "Build neural networks"
+        resources: [dive-into-deep-learning]
+        text: "The first chapters run on a normal laptop. Later ones are faster on a free Colab GPU, which is not always available."
+      - title: "Understand language models"
+        resources: [hugging-face-llm-course]
+        text: "The course is free and its notebooks open in Colab. A free Hugging Face account is needed for most of it."
+      - title: "Build a RAG app on your computer"
+        resources: [chroma, ollama]
+        text: "Chroma creates its embeddings locally and Ollama runs a small open model, so no API key is needed. Without a GPU the answers are slower. Test the app on 20 questions of your own."
+
+sections:
+  - title: "Learning roadmap"
+    sections:
+      - title: "Foundations: Python, math and ML basics"
+        short_title: "Foundations"
+        text: "No background needed. Start with CS50's Python course, which has ten weeks of material. Move on once you can write a small program on your own, test it, and put it on GitHub with a short README."
+        sections:
+          - title: "Python for AI"
+            resources:
+              - id: python-tutorial
+                name: "Python.org official tutorial"
+                url: https://docs.python.org/3/tutorial/
+                description: "The official tutorial, written for people who already program in another language."
+                level: intermediate
+                access: free
+                requires: [programming]
+              - id: real-python
+                name: "Real Python"
+                url: https://realpython.com/
+                description: "Practical Python articles and guides; full access needs a paid membership."
+                level: beginner
+                access: partly-free
+                requires: []
+              - id: cs50p
+                name: "CS50 Introduction to Programming with Python"
+                url: https://cs50.harvard.edu/python/
+                description: "Free Harvard course with problem sets."
+                level: beginner
+                access: free
+                requires: []
+                pick: true
+          - title: "Git, the terminal and APIs"
+            resources:
+              - id: missing-semester
+                name: "The Missing Semester of Your CS Education (MIT)"
+                url: https://missing.csail.mit.edu/
+                description: "Lectures and exercises on the shell, Git, debugging and other everyday tools."
+                level: beginner
+                access: free
+                requires: [programming]
+                pick: true
+              - id: pro-git
+                name: "Pro Git"
+                url: https://git-scm.com/book/en/v2
+                description: "The full Git book, free online. The first three chapters are enough to start."
+                level: beginner
+                access: free
+                requires: []
+              - id: python-venv
+                name: "pip and virtual environments guide"
+                url: https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/
+                description: "Official guide to installing packages without breaking other projects."
+                level: beginner
+                access: free
+                requires: [python]
+              - id: mdn-http
+                name: "Overview of HTTP (MDN)"
+                url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+                description: "How requests and responses work, which every API builds on."
+                level: beginner
+                access: free
+                requires: []
+              - id: fastapi-tutorial
+                name: "FastAPI Tutorial"
+                url: https://fastapi.tiangolo.com/tutorial/
+                description: "Build your own web API in Python, step by step."
+                level: intermediate
+                access: free
+                requires: [python]
+              - id: pytest-start
+                name: "pytest: Get Started"
+                url: https://docs.pytest.org/en/stable/getting-started.html
+                description: "Write and run your first automated tests."
+                level: beginner
+                access: free
+                requires: [python]
+          - title: "Math for ML"
+            resources:
+              - id: essence-of-linear-algebra
+                name: "Essence of Linear Algebra (3Blue1Brown)"
+                url: https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+                description: "Visual intuition for vectors and matrices."
+                level: beginner
+                access: free
+                requires: []
+                pick: true
+              - id: essence-of-calculus
+                name: "Essence of Calculus (3Blue1Brown)"
+                url: https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr
+                description: "Derivatives and integrals the geometric way."
+                level: beginner
+                access: free
+                requires: []
+              - id: mathematics-for-machine-learning
+                name: "Mathematics for Machine Learning (Imperial / Coursera)"
+                url: https://www.coursera.org/specializations/mathematics-machine-learning
+                description: "Linear algebra, multivariate calculus, PCA. Free preview only; the full course is paid, with financial aid."
+                level: intermediate
+                access: preview
+                requires: []
+              - id: immersive-linear-algebra
+                name: "Immersive Linear Algebra"
+                url: https://immersivemath.com/ila/index.html
+                description: "Interactive free linear algebra book."
+                level: beginner
+                access: free
+                requires: []
+              - id: statquest-with-josh-starmer
+                name: "StatQuest with Josh Starmer"
+                url: https://www.youtube.com/@statquest
+                description: "Clear stats/ML explainers."
+                level: beginner
+                access: free
+                requires: []
+          - title: "First ML overview"
+            resources:
+              - id: google-ml-crash-course
+                name: "Google Machine Learning Crash Course"
+                url: https://developers.google.com/machine-learning/crash-course
+                description: "Free structured ML intro from Google."
+                level: beginner
+                access: free
+                requires: [python]
+                pick: true
+              - id: fast-ai-practical-deep-learning-for-coders
+                name: "fast.ai Practical Deep Learning for Coders"
+                url: https://course.fast.ai/
+                description: "Top-down deep learning; expects about a year of coding experience."
+                level: intermediate
+                access: free
+                requires: [python]
+              - id: elements-of-ai
+                name: "Elements of AI"
+                url: https://www.elementsofai.com/
+                description: "Non-technical AI literacy course."
+                level: beginner
+                access: free
+                requires: []
+              - id: ai-knowledge-map
+                name: "AI Knowledge Map"
+                url: https://ai-knowledge-map.com/?lang=en
+                description: "Interactive English/Chinese map of 130 AI concepts with a nine-stage learning path, concept explainers, and progress tracking."
+                level: beginner
+                access: free
+                requires: []
+      - title: "Data analysis"
+        text: "You need basic Python. Start with the pandas tutorials, then do the SQLBolt lessons in your browser. Before moving on, load a messy CSV, fix its missing values, work out the mean and spread of each column, and plot two of them against each other."
+        sections:
+          - title: "NumPy and pandas"
+            resources:
+              - id: pandas-tutorials
+                name: "pandas Getting Started Tutorials"
+                url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html
+                description: "Short official lessons on loading, filtering, plotting and combining tables."
+                level: beginner
+                access: free
+                requires: [python]
+                pick: true
+              - id: numpy-basics
+                name: "NumPy: the Absolute Basics for Beginners"
+                url: https://numpy.org/doc/stable/user/absolute_beginners.html
+                description: "Official introduction to arrays, which most ML libraries use."
+                level: beginner
+                access: free
+                requires: [python]
+              - id: python-data-science-handbook
+                name: "Python Data Science Handbook (Jake VanderPlas)"
+                url: https://jakevdp.github.io/PythonDataScienceHandbook/
+                description: "Free online book on NumPy, pandas, Matplotlib and scikit-learn. Some code predates current versions."
+                level: intermediate
+                access: free
+                requires: [python]
+          - title: "SQL, charts and notebooks"
+            resources:
+              - id: sqlbolt
+                name: "SQLBolt"
+                url: https://sqlbolt.com/
+                description: "Interactive SQL lessons that run in the browser."
+                level: beginner
+                access: free
+                requires: []
+              - id: matplotlib-tutorials
+                name: "Matplotlib Tutorials"
+                url: https://matplotlib.org/stable/tutorials/index.html
+                description: "Official tutorials for the standard Python plotting library."
+                level: beginner
+                access: free
+                requires: [python]
+              - id: try-jupyter
+                name: "Try Jupyter"
+                url: https://docs.jupyter.org/en/latest/start/index.html
+                description: "Official starting point for using and installing notebooks."
+                level: beginner
+                access: free
+                requires: []
+      - title: "Machine learning"
+        text: "You should be comfortable with Python, pandas, basic algebra and some statistics. Start with An Introduction to Statistical Learning if you like books, or Kaggle Learn if you prefer short lessons with code. Both are free. Then train a model on a Kaggle dataset, compare it with a simple baseline, and write down where it fails."
+        sections:
+          - title: "Courses"
+            resources:
+              - id: andrew-ng-machine-learning-specialization
+                name: "Andrew Ng Machine Learning Specialization"
+                url: https://www.coursera.org/specializations/machine-learning-introduction
+                description: "Classic supervised/unsupervised foundations. Free preview only; the full course is paid, with financial aid."
+                level: beginner
+                access: preview
+                requires: [python]
+              - id: mit-6-036-introduction-to-machine-learning
+                name: "MIT 6.036 Introduction to Machine Learning"
+                url: https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/about
+                description: "Rigorous undergrad ML."
+                level: intermediate
+                access: free
+                requires: [python, math]
+              - id: scikit-learn-user-guide
+                name: "scikit-learn User Guide"
+                url: https://scikit-learn.org/stable/user_guide.html
+                description: "Definitive classical ML library docs."
+                level: beginner
+                access: free
+                requires: [python]
+              - id: kaggle-learn
+                name: "Kaggle Learn"
+                url: https://www.kaggle.com/learn
+                description: "Short free micro-courses with notebooks."
+                level: beginner
+                access: free
+                requires: []
+          - title: "Free books and notes"
+            resources:
+              - id: islp
+                name: "An Introduction to Statistical Learning (ISLP)"
+                url: https://www.statlearning.com/
+                description: "Free PDF with labs in Python."
+                level: beginner
+                access: free
+                requires: [python, math]
+                pick: true
+              - id: hands-on-machine-learning-resources
+                name: "Hands-On Machine Learning resources (Geron companion)"
+                url: https://github.com/ageron/handson-ml3
+                description: "Free official notebooks; the book itself is paid."
+                level: intermediate
+                access: partly-free
+                requires: [python, math]
+              - id: pattern-recognition-and-machine-learning
+                name: "Pattern Recognition and Machine Learning (Bishop)"
+                url: https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/
+                description: "Classic probabilistic ML textbook, free as a PDF."
+                level: advanced
+                access: free
+                requires: [math]
+              - id: probabilistic-machine-learning-book-site
+                name: "Probabilistic Machine Learning (Murphy) book site"
+                url: https://probml.github.io/pml-book/
+                description: "Modern free draft / companion materials."
+                level: advanced
+                access: free
+                requires: [math]
+          - title: "Practice"
+            resources:
+              - id: kaggle-competitions
+                name: "Kaggle Competitions"
+                url: https://www.kaggle.com/competitions
+                description: "Real datasets and public notebooks."
+                level: intermediate
+                access: free
+                requires: [python, ml]
+              - id: openml
+                name: "OpenML"
+                url: https://www.openml.org/
+                description: "Open datasets and reproducible ML experiments."
+                level: intermediate
+                access: free
+                requires: [python, ml]
+              - id: tiny-ml-lab
+                name: "Tiny ML Lab"
+                url: https://github.com/RishabhPande/tiny-ml-lab
+                description: "NumPy-only algorithm workbooks with reference implementations, numerical tests and failure-case exercises."
+                level: intermediate
+                access: free
+                requires: [python, ml]
+      - title: "Deep learning"
+        text: "You need Python, derivatives and matrix multiplication. Start with Karpathy's Zero to Hero. Dive into Deep Learning is the longer, more structured route. Both are free. Before moving on, write a small network in NumPy, rebuild it in PyTorch, and check that the results match."
+        sections:
+          - title: "Courses"
+            resources:
+              - id: zero-to-hero
+                name: "Neural Networks: Zero to Hero (Andrej Karpathy)"
+                url: https://karpathy.ai/zero-to-hero.html
+                description: "Build neural nets and GPT pieces from scratch."
+                level: intermediate
+                access: free
+                requires: [python, math]
+                pick: true
+              - id: deeplearning-ai-deep-learning-specialization
+                name: "DeepLearning.AI Deep Learning Specialization"
+                url: https://www.coursera.org/specializations/deep-learning
+                description: "CNNs, RNNs, sequence models. Free preview only; the full course is paid, with financial aid."
+                level: intermediate
+                access: preview
+                requires: [python, ml]
+              - id: stanford-cs231n
+                name: "Stanford CS231n"
+                url: https://cs231n.stanford.edu/
+                description: "Computer vision classic course."
+                level: advanced
+                access: free
+                requires: [python, math, ml]
+              - id: mit-6-s191-introduction-to-deep-learning
+                name: "MIT 6.S191 Introduction to Deep Learning"
+                url: https://introtodeeplearning.com/
+                description: "Short, intense DL intro with labs."
+                level: intermediate
+                access: free
+                requires: [python, math]
+              - id: nyu-deep-learning
+                name: "NYU Deep Learning (Yann LeCun)"
+                url: https://atcold.github.io/NYU-DLSP21/
+                description: "Free course materials and notebooks."
+                level: advanced
+                access: free
+                requires: [python, math, ml]
+          - title: "Frameworks and docs"
+            resources:
+              - id: pytorch-tutorials
+                name: "PyTorch Tutorials"
+                url: https://docs.pytorch.org/tutorials/
+                description: "Official beginner to advanced tutorials."
+                level: beginner
+                access: free
+                requires: [python]
+              - id: tensorflow-tutorials
+                name: "TensorFlow Tutorials"
+                url: https://www.tensorflow.org/tutorials
+                description: "Official Keras/TF learning path."
+                level: beginner
+                access: free
+                requires: [python]
+              - id: jax-documentation
+                name: "JAX Documentation"
+                url: https://docs.jax.dev/en/latest/
+                description: "Composable NumPy + autodiff."
+                level: advanced
+                access: free
+                requires: [python, math]
+          - title: "Free books"
+            resources:
+              - id: deep-learning-book
+                name: "Deep Learning Book (Goodfellow, Bengio, Courville)"
+                url: https://www.deeplearningbook.org/
+                description: "Free online deep learning textbook."
+                level: advanced
+                access: free
+                requires: [math]
+              - id: dive-into-deep-learning
+                name: "Dive into Deep Learning"
+                url: https://d2l.ai/
+                description: "Interactive free book with code (PyTorch/MXNet/JAX)."
+                level: intermediate
+                access: free
+                requires: [python, math]
+                pick: true
+              - id: neural-networks-and-deep-learning
+                name: "Neural Networks and Deep Learning (Nielsen)"
+                url: https://neuralnetworksanddeeplearning.com/
+                description: "Friendly free online book."
+                level: beginner
+                access: free
+                requires: [python, math]
+      - title: "NLP and LLMs"
+        text: "Come here after you have trained at least one network in PyTorch. Start with the Hugging Face LLM Course, which expects 6 to 8 hours per chapter. A good exercise is to fine-tune a text classifier and publish it on the Hub with a model card."
+        sections:
+          - title: "Courses"
+            resources:
+              - id: hugging-face-llm-course
+                name: "Hugging Face LLM Course"
+                url: https://huggingface.co/learn/llm-course
+                description: "Transformers, tokenizers, fine-tuning."
+                level: intermediate
+                access: free
+                requires: [python, deep-learning]
+                pick: true
+              - id: stanford-cs224n-nlp-with-deep-learning
+                name: "Stanford CS224n NLP with Deep Learning"
+                url: https://web.stanford.edu/class/cs224n/
+                description: "Foundational NLP course."
+                level: advanced
+                access: free
+                requires: [python, math, ml]
+              - id: deeplearning-ai-generative-ai-courses
+                name: "DeepLearning.AI Generative AI courses"
+                url: https://www.deeplearning.ai/courses/
+                description: "Short GenAI / LLM courses. Videos are free; graded work and full labs need a paid plan."
+                level: beginner
+                access: partly-free
+                requires: [python]
+              - id: langchain-academy
+                name: "LangChain Academy"
+                url: https://academy.langchain.com/
+                description: "Free courses on LangChain and LangGraph."
+                level: intermediate
+                access: free
+                requires: [python]
+          - title: "Prompting and LLM engineering"
+            resources:
+              - id: openai-prompt-engineering-guide
+                name: "OpenAI Prompt Engineering Guide"
+                url: https://developers.openai.com/api/docs/guides/prompt-engineering
+                description: "Official prompting patterns."
+                level: beginner
+                access: free
+                requires: []
+              - id: anthropic-prompt-engineering-overview
+                name: "Anthropic Prompt Engineering Overview"
+                url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+                description: "Claude-focused prompting."
+                level: beginner
+                access: free
+                requires: []
+              - id: prompt-engineering-guide
+                name: "Prompt Engineering Guide"
+                url: https://www.promptingguide.ai/
+                description: "Community guide to prompting techniques."
+                level: beginner
+                access: free
+                requires: []
+              - id: openai-cookbook
+                name: "OpenAI Cookbook"
+                url: https://developers.openai.com/cookbook
+                description: "Practical LLM recipes and notebooks."
+                level: intermediate
+                access: free
+                requires: [python]
+          - title: "Papers and reading lists"
+            resources:
+              - id: attention-is-all-you-need
+                name: "Attention Is All You Need"
+                url: https://arxiv.org/abs/1706.03762
+                description: "The Transformer paper."
+                level: advanced
+                access: free
+                requires: [deep-learning]
+              - id: bert
+                name: "BERT"
+                url: https://arxiv.org/abs/1810.04805
+                description: "The paper behind bidirectional pretraining."
+                level: advanced
+                access: free
+                requires: [deep-learning]
+              - id: gpt-3-language-models-are-few-shot-learners
+                name: "GPT-3 / Language Models are Few-Shot Learners"
+                url: https://arxiv.org/abs/2005.14165
+                description: "Scaling and in-context learning."
+                level: advanced
+                access: free
+                requires: [deep-learning]
+              - id: illustrated-transformer
+                name: "Illustrated Transformer (Jay Alammar)"
+                url: https://jalammar.github.io/illustrated-transformer/
+                description: "The Transformer explained with diagrams."
+                level: beginner
+                access: free
+                requires: [ml]
+                pick: true
+      - title: "Agents and RAG"
+        text: "You need Python and a basic idea of how LLMs work. Start with the Hugging Face Agents Course, at 3 to 4 hours per chapter. Then build a question answering app over your own documents and score it by hand on 20 questions."
+        sections:
+          - title: "Courses and guides"
+            resources:
+              - id: hugging-face-agents-course
+                name: "Hugging Face Agents Course"
+                url: https://huggingface.co/learn/agents-course
+                description: "Build agents end-to-end, free. If you run out of hosted model credits, it shows how to use Ollama instead."
+                level: intermediate
+                access: free
+                requires: [python, llm]
+                pick: true
+              - id: claude-cookbooks
+                name: "Claude Cookbooks"
+                url: https://github.com/anthropics/claude-cookbooks
+                description: "Official notebooks and recipes for building with Claude."
+                level: intermediate
+                access: free
+                requires: [python, llm]
+              - id: langchain-rag-tutorials
+                name: "LangChain RAG Tutorials"
+                url: https://docs.langchain.com/oss/python/deepagents/rag
+                description: "Official RAG walkthrough."
+                level: intermediate
+                access: free
+                requires: [python, llm]
+              - id: llamaindex-documentation
+                name: "LlamaIndex Documentation"
+                url: https://developers.llamaindex.ai/python/framework/
+                description: "Data framework for LLM apps."
+                level: intermediate
+                access: free
+                requires: [python, llm]
+              - id: openai-api-docs
+                name: "OpenAI API docs"
+                url: https://developers.openai.com/api/docs
+                description: "Official OpenAI API building blocks."
+                level: intermediate
+                access: free
+                requires: [python, llm]
+          - title: "Agent frameworks"
+            resources:
+              - id: langgraph
+                name: "LangGraph"
+                url: https://docs.langchain.com/oss/python/langgraph/overview
+                description: "Stateful multi-actor agent graphs."
+                level: intermediate
+                access: open-source
+                requires: [python, llm]
+              - id: microsoft-agent-framework
+                name: "Microsoft Agent Framework"
+                url: https://learn.microsoft.com/en-us/agent-framework/overview/
+                description: "Microsoft's agent framework and the recommended successor to AutoGen."
+                level: intermediate
+                access: open-source
+                requires: [python, llm]
+              - id: crewai
+                name: "CrewAI"
+                url: https://docs.crewai.com/
+                description: "Role-based multi-agent crews."
+                level: intermediate
+                access: open-source
+                requires: [python, llm]
+              - id: semantic-kernel
+                name: "Semantic Kernel"
+                url: https://learn.microsoft.com/en-us/semantic-kernel/
+                description: "Microsoft orchestration SDK."
+                level: intermediate
+                access: open-source
+                requires: [python, llm]
+          - title: "Evaluation and safety"
+            resources:
+              - id: owasp-top-10-for-llm-applications
+                name: "OWASP Top 10 for LLM Applications"
+                url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+                description: "Security risks for LLM apps."
+                level: intermediate
+                access: free
+                requires: [llm]
+              - id: anthropic-building-effective-agents
+                name: "Anthropic Building Effective Agents"
+                url: https://www.anthropic.com/engineering/building-effective-agents
+                description: "Practical agent design notes."
+                level: intermediate
+                access: free
+                requires: [llm]
+                pick: true
+              - id: ragas
+                name: "RAGAS"
+                url: https://docs.ragas.io/
+                description: "RAG evaluation framework."
+                level: intermediate
+                access: open-source
+                requires: [python, llm]
+      - title: "Specialize and build"
+        text: "Pick one area and finish something. Made With ML is a good start if you want to run models in production. Take a project from an earlier stage, deploy it, and write a README that covers the problem, the results and the limits."
+        sections:
+          - title: "Computer vision"
+            resources:
+              - id: hugging-face-computer-vision-course
+                name: "Hugging Face Computer Vision Course"
+                url: https://huggingface.co/learn/computer-vision-course
+                description: "Free CV with transformers/diffusers."
+                level: intermediate
+                access: free
+                requires: [python, deep-learning]
+              - id: pytorch-vision-docs
+                name: "PyTorch Vision Docs"
+                url: https://docs.pytorch.org/vision/stable/index.html
+                description: "Models, datasets, transforms."
+                level: intermediate
+                access: free
+                requires: [python, deep-learning]
+          - title: "Speech and multimodal"
+            resources:
+              - id: openai-whisper
+                name: "OpenAI Whisper"
+                url: https://github.com/openai/whisper
+                description: "Open source speech recognition."
+                level: intermediate
+                access: open-source
+                requires: [python]
+              - id: hugging-face-audio-course
+                name: "Hugging Face Audio Course"
+                url: https://huggingface.co/learn/audio-course
+                description: "ASR, TTS, audio transformers."
+                level: intermediate
+                access: free
+                requires: [python, deep-learning]
+              - id: hugging-face-diffusion-models-course
+                name: "Hugging Face Diffusion Models Course"
+                url: https://huggingface.co/learn/diffusion-course
+                description: "Free course on how diffusion models work, with notebooks."
+                level: intermediate
+                access: free
+                requires: [python, deep-learning]
+          - title: "MLOps and production"
+            resources:
+              - id: made-with-ml
+                name: "Made With ML"
+                url: https://madewithml.com/
+                description: "Self-paced lessons on taking ML to production, with open source code."
+                level: intermediate
+                access: free
+                requires: [python, ml]
+                pick: true
+              - id: full-stack-deep-learning
+                name: "Full Stack Deep Learning"
+                url: https://fullstackdeeplearning.com/
+                description: "Free courses on shipping ML systems; the latest are from 2022 and 2023."
+                level: intermediate
+                access: free
+                requires: [python, ml]
+              - id: weights-and-biases-docs
+                name: "Weights and Biases Docs"
+                url: https://docs.coreweave.com/forge-home
+                description: "Experiment tracking, now part of CoreWeave Forge."
+                level: beginner
+                access: free-tier
+                requires: [python, ml]
+              - id: mlflow-documentation
+                name: "MLflow Documentation"
+                url: https://mlflow.org/docs/latest/index.html
+                description: "Open-source ML lifecycle."
+                level: intermediate
+                access: open-source
+                requires: [python, ml]
+          - title: "Careers and interviews"
+            resources:
+              - id: machine-learning-interview
+                name: "Machine Learning Interview (khangich)"
+                url: https://github.com/khangich/machine-learning-interview
+                description: "Curated ML system design and interview notes."
+                level: intermediate
+                access: free
+                requires: [ml]
+              - id: chip-huyen-ml-interviews-and-systems
+                name: "Chip Huyen ML interviews and systems"
+                url: https://huyenchip.com/
+                description: "Essays on ML systems and careers."
+                level: intermediate
+                access: free
+                requires: [ml]
+              - id: ai2hired-interview-questions
+                name: "AI Interview Questions by Role (ai2hired)"
+                url: https://ai2hired.org/interview-questions/
+                description: "Free interview questions with answer outlines for 16 AI roles, from AI engineer to AI governance."
+                level: intermediate
+                access: free
+                requires: []
+  - title: "Tools and APIs"
+    sections:
+      - title: "Chat and coding assistants"
+        resources:
+          - id: chatgpt
+            name: "ChatGPT"
+            url: https://chatgpt.com/
+            description: "General assistant with a free tier."
+            level: beginner
+            access: free-tier
+            requires: []
+          - id: google-gemini
+            name: "Google Gemini"
+            url: https://gemini.google.com/
+            description: "General assistant with a free tier."
+            level: beginner
+            access: free-tier
+            requires: []
+          - id: claude
+            name: "Claude"
+            url: https://claude.ai/
+            description: "General assistant with a free tier."
+            level: beginner
+            access: free-tier
+            requires: []
+          - id: microsoft-copilot
+            name: "Microsoft Copilot"
+            url: https://copilot.com/
+            description: "General assistant, free with a Microsoft account."
+            level: beginner
+            access: free-tier
+            requires: []
+          - id: perplexity
+            name: "Perplexity"
+            url: https://www.perplexity.ai/
+            description: "Answers questions with web sources; has a free tier."
+            level: beginner
+            access: free-tier
+            requires: []
+          - id: cursor
+            name: "Cursor (now Grok Build)"
+            url: https://cursor.com/
+            description: "AI code editor; the free plan has limited agent use."
+            level: intermediate
+            access: free-tier
+            requires: [programming]
+          - id: github-copilot
+            name: "GitHub Copilot"
+            url: https://github.com/features/copilot
+            description: "Coding assistant; free plan for individuals with monthly limits."
+            level: intermediate
+            access: free-tier
+            requires: [programming]
+      - title: "Free and freemium LLM APIs"
+        resources:
+          - id: groqcloud
+            name: "GroqCloud"
+            url: https://console.groq.com/
+            description: "Very fast OpenAI-compatible inference; free plan with rate limits."
+            level: beginner
+            access: free-tier
+            requires: [programming]
+          - id: google-ai-studio
+            name: "Google AI Studio (Gemini API)"
+            url: https://aistudio.google.com/
+            description: "Free tier for some Gemini models; Google may use free tier content to improve its products."
+            level: beginner
+            access: free-tier
+            requires: []
+          - id: openrouter
+            name: "OpenRouter"
+            url: https://openrouter.ai/
+            description: "Multi-model router; some models are free, with a daily request limit."
+            level: beginner
+            access: free-tier
+            requires: [programming]
+          - id: cloudflare-workers-ai
+            name: "Cloudflare Workers AI"
+            url: https://developers.cloudflare.com/workers-ai/
+            description: "Edge AI inference with a free daily allowance."
+            level: intermediate
+            access: free-tier
+            requires: [programming]
+      - title: "Local AI"
+        resources:
+          - id: ollama
+            name: "Ollama"
+            url: https://ollama.com/
+            description: "Run LLMs locally with a simple CLI."
+            level: beginner
+            access: open-source
+            requires: []
+            pick: true
+          - id: lm-studio
+            name: "LM Studio"
+            url: https://lmstudio.ai/
+            description: "Desktop UI for local models."
+            level: beginner
+            access: free-tier
+            requires: []
+          - id: gpt4all
+            name: "GPT4All"
+            url: https://www.nomic.ai/gpt4all
+            description: "Local chat on consumer hardware."
+            level: beginner
+            access: open-source
+            requires: []
+          - id: llama-cpp
+            name: "llama.cpp"
+            url: https://github.com/ggml-org/llama.cpp
+            description: "Efficient C/C++ LLM inference."
+            level: intermediate
+            access: open-source
+            requires: [programming]
+          - id: open-webui
+            name: "Open WebUI"
+            url: https://github.com/open-webui/open-webui
+            description: "ChatGPT-like UI for Ollama / OpenAI APIs."
+            level: beginner
+            access: free
+            requires: []
+          - id: jan
+            name: "Jan"
+            url: https://jan.ai/
+            description: "Offline-first desktop AI."
+            level: beginner
+            access: open-source
+            requires: []
+          - id: vllm
+            name: "vLLM"
+            url: https://github.com/vllm-project/vllm
+            description: "High-throughput serving engine."
+            level: advanced
+            access: open-source
+            requires: [python, llm]
+          - id: hugging-face-transformers
+            name: "Hugging Face Transformers"
+            url: https://huggingface.co/docs/transformers
+            description: "The Python model library."
+            level: intermediate
+            access: open-source
+            requires: [python, deep-learning]
+      - title: "Frameworks and orchestration"
+        resources:
+          - id: langchain
+            name: "LangChain"
+            url: https://docs.langchain.com/oss/python/langchain/overview
+            description: "Popular LLM application framework."
+            level: intermediate
+            access: open-source
+            requires: [python, llm]
+          - id: llamaindex
+            name: "LlamaIndex"
+            url: https://www.llamaindex.ai/
+            description: "RAG / data agents."
+            level: intermediate
+            access: open-source
+            requires: [python, llm]
+          - id: haystack
+            name: "Haystack"
+            url: https://haystack.deepset.ai/
+            description: "Production NLP/RAG pipelines."
+            level: intermediate
+            access: open-source
+            requires: [python, llm]
+          - id: dspy
+            name: "DSPy"
+            url: https://dspy.ai/
+            description: "Programmatic prompting and optimization."
+            level: advanced
+            access: open-source
+            requires: [python, llm]
+          - id: instructor
+            name: "Instructor"
+            url: https://python.useinstructor.com/
+            description: "Structured LLM outputs."
+            level: intermediate
+            access: open-source
+            requires: [python, llm]
+          - id: pydanticai
+            name: "PydanticAI"
+            url: https://pydantic.dev/docs/ai/overview/
+            description: "Type-safe agent framework."
+            level: intermediate
+            access: open-source
+            requires: [python, llm]
+          - id: litellm
+            name: "LiteLLM"
+            url: https://docs.litellm.ai/
+            description: "Unified API across 100+ providers."
+            level: intermediate
+            access: open-source
+            requires: [python, llm]
+      - title: "Embeddings and vector databases"
+        resources:
+          - id: chroma
+            name: "Chroma"
+            url: https://www.trychroma.com/
+            description: "Open source vector database you run yourself; its cloud service closed in December 2026."
+            level: beginner
+            access: open-source
+            requires: [python]
+          - id: qdrant
+            name: "Qdrant"
+            url: https://qdrant.tech/
+            description: "Vector search engine (open-source + cloud)."
+            level: intermediate
+            access: open-source
+            requires: [python]
+          - id: weaviate
+            name: "Weaviate"
+            url: https://weaviate.io/
+            description: "Open-source vector database."
+            level: intermediate
+            access: open-source
+            requires: [python]
+          - id: pgvector
+            name: "pgvector"
+            url: https://github.com/pgvector/pgvector
+            description: "Vector extension for Postgres."
+            level: intermediate
+            access: open-source
+            requires: [programming]
+          - id: faiss
+            name: "FAISS"
+            url: https://github.com/facebookresearch/faiss
+            description: "Similarity search library from Meta."
+            level: advanced
+            access: open-source
+            requires: [python, math]
+          - id: pinecone
+            name: "Pinecone"
+            url: https://www.pinecone.io/
+            description: "Managed vector DB (free tier)."
+            level: beginner
+            access: free-tier
+            requires: [python]
+          - id: sentence-transformers
+            name: "sentence-transformers"
+            url: https://www.sbert.net/
+            description: "Easy embedding models."
+            level: beginner
+            access: open-source
+            requires: [python]
+      - title: "Datasets and model hubs"
+        resources:
+          - id: hugging-face-hub
+            name: "Hugging Face Hub"
+            url: https://huggingface.co/
+            description: "Models, datasets, Spaces."
+            level: beginner
+            access: free-tier
+            requires: []
+            pick: true
+          - id: hugging-face-datasets
+            name: "Hugging Face Datasets"
+            url: https://huggingface.co/docs/datasets
+            description: "Dataset loading library."
+            level: beginner
+            access: open-source
+            requires: [python]
+          - id: tensorflow-datasets
+            name: "TensorFlow Datasets"
+            url: https://www.tensorflow.org/datasets
+            description: "Ready-to-use TF datasets."
+            level: beginner
+            access: open-source
+            requires: [python]
+          - id: hugging-face-trending-papers
+            name: "Hugging Face Trending Papers"
+            url: https://huggingface.co/papers/trending
+            description: "Trending AI papers; the page Papers With Code now redirects to."
+            level: intermediate
+            access: free
+            requires: [deep-learning]
+          - id: eleutherai
+            name: "EleutherAI"
+            url: https://www.eleuther.ai/
+            description: "Open research org (GPT-NeoX, evals)."
+            level: advanced
+            access: free
+            requires: [deep-learning]
+          - id: laion
+            name: "LAION"
+            url: https://laion.ai/
+            description: "Large open image-text datasets."
+            level: advanced
+            access: free
+            requires: [deep-learning]
+          - id: common-crawl
+            name: "Common Crawl"
+            url: https://commoncrawl.org/
+            description: "Open web crawl corpus."
+            level: advanced
+            access: free
+            requires: [python]
+  - title: "Practice and communities"
+    sections:
+      - title: "Hands on labs and platforms"
+        resources:
+          - id: google-colab
+            name: "Google Colab"
+            url: https://colab.research.google.com/
+            description: "Free notebooks in the browser; GPU access is limited and not guaranteed."
+            level: beginner
+            access: free-tier
+            requires: [python]
+            pick: true
+          - id: kaggle-notebooks
+            name: "Kaggle Notebooks"
+            url: https://www.kaggle.com/code
+            description: "Free notebooks + GPUs + datasets."
+            level: beginner
+            access: free-tier
+            requires: [python]
+          - id: hugging-face-spaces
+            name: "Hugging Face Spaces"
+            url: https://huggingface.co/spaces
+            description: "Host demos for free."
+            level: beginner
+            access: free-tier
+            requires: [python]
+          - id: weights-and-biases-reports-gallery
+            name: "Weights and Biases Reports / gallery"
+            url: https://forge.coreweave.com/forge-reports
+            description: "Public ML write-ups."
+            level: intermediate
+            access: free
+            requires: [ml]
+          - id: leetcode
+            name: "LeetCode"
+            url: https://leetcode.com/
+            description: "Algorithms practice, useful for ML interviews; some problems need a paid plan."
+            level: beginner
+            access: partly-free
+            requires: [programming]
+          - id: neetcode
+            name: "NeetCode"
+            url: https://neetcode.io/
+            description: "Curated coding interview paths; some content needs a paid plan."
+            level: beginner
+            access: partly-free
+            requires: [programming]
+          - id: lightning-ai-studios
+            name: "Lightning AI Studios"
+            url: https://lightning.ai/
+            description: "Cloud notebooks with one free CPU studio; GPUs cost extra."
+            level: intermediate
+            access: free-tier
+            requires: [python, deep-learning]
+          - id: modal
+            name: "Modal"
+            url: https://modal.com/
+            description: "Serverless GPUs for experiments; $30 of free credits a month."
+            level: intermediate
+            access: free-tier
+            requires: [python, ml]
+      - title: "Newsletters and reading"
+        resources:
+          - id: the-batch
+            name: "The Batch (DeepLearning.AI)"
+            url: https://www.deeplearning.ai/the-batch/
+            description: "Weekly AI news from Andrew Ng's team."
+            level: beginner
+            access: free
+            requires: []
+          - id: import-ai
+            name: "Import AI (Jack Clark)"
+            url: https://importai.substack.com/
+            description: "Research and policy oriented AI newsletter."
+            level: intermediate
+            access: free
+            requires: [ml]
+          - id: tldr-ai
+            name: "TLDR AI"
+            url: https://tldr.tech/ai
+            description: "Short daily AI digest."
+            level: beginner
+            access: free
+            requires: []
+          - id: alphasignal
+            name: "AlphaSignal"
+            url: https://alphasignal.ai/
+            description: "ML research and tooling highlights."
+            level: intermediate
+            access: free
+            requires: [ml]
+          - id: semianalysis
+            name: "SemiAnalysis"
+            url: https://www.semianalysis.com/
+            description: "AI infra / semiconductor analysis (mixed free)."
+            level: advanced
+            access: partly-free
+            requires: []
+          - id: distill
+            name: "Distill"
+            url: https://distill.pub/
+            description: "Visual ML explainers (classic archive)."
+            level: intermediate
+            access: free
+            requires: [deep-learning]
+          - id: lillog
+            name: "Lil'Log (Lilian Weng)"
+            url: https://lilianweng.github.io/
+            description: "Deep dives on RL, agents, LLMs."
+            level: advanced
+            access: free
+            requires: [deep-learning]
+          - id: simon-willisons-weblog
+            name: "Simon Willison's Weblog"
+            url: https://simonwillison.net/
+            description: "Practical LLM engineering notes."
+            level: intermediate
+            access: free
+            requires: [llm]
+            pick: true
+      - title: "Communities and forums"
+        resources:
+          - id: r-machinelearning
+            name: "r/MachineLearning"
+            url: https://www.reddit.com/r/MachineLearning/
+            description: "Large research/discussion subreddit."
+            level: intermediate
+            access: free
+            requires: []
+          - id: r-localllama
+            name: "r/LocalLLaMA"
+            url: https://www.reddit.com/r/LocalLLaMA/
+            description: "Local models, quantization, tooling."
+            level: intermediate
+            access: free
+            requires: []
+          - id: hugging-face-discord
+            name: "Hugging Face Discord"
+            url: https://discord.com/invite/hugging-face
+            description: "Official HF community."
+            level: beginner
+            access: free
+            requires: []
+          - id: eleutherai-discord
+            name: "EleutherAI Discord"
+            url: https://discord.gg/eleutherai
+            description: "Open ML research community."
+            level: advanced
+            access: free
+            requires: []
+          - id: pytorch-forums
+            name: "PyTorch Forums"
+            url: https://discuss.pytorch.org/
+            description: "Official PyTorch Q&A."
+            level: beginner
+            access: free
+            requires: []
+          - id: latent-space-community
+            name: "Latent Space community"
+            url: https://www.latent.space/
+            description: "AI eng podcast and community hub."
+            level: intermediate
+            access: partly-free
+            requires: []
+          - id: ai-engineer
+            name: "AI Engineer"
+            url: https://ai.engineer/
+            description: "Conferences and recorded talks for AI builders."
+            level: intermediate
+            access: partly-free
+            requires: []
+          - id: langchain-discord
+            name: "LangChain Discord"
+            url: https://discord.gg/langchain
+            description: "LangChain community."
+            level: intermediate
+            access: free
+            requires: []

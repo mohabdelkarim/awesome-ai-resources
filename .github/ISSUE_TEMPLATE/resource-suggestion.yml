@@ -23,6 +23,7 @@ body:
       label: Best section
       options:
         - Foundations
+        - Data analysis
         - Machine learning
         - Deep learning
         - NLP and LLMs

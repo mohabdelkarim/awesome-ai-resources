@@ -73,22 +73,20 @@ def repo_root() -> Path:
 
 def extract_links(markdown: str) -> list[LinkRef]:
     refs: list[LinkRef] = []
-    seen: set[tuple[str, int]] = set()
+    seen: set[str] = set()
     for line_no, line in enumerate(markdown.splitlines(), start=1):
         for match in MARKDOWN_LINK_RE.finditer(line):
-            key = (match.group(2), line_no)
-            if key in seen:
+            if match.group(2) in seen:
                 continue
-            seen.add(key)
+            seen.add(match.group(2))
             refs.append(LinkRef(text=match.group(1), url=match.group(2), line=line_no))
         # Table cells and bare URLs
         stripped = MARKDOWN_LINK_RE.sub(" ", line)
         for match in BARE_URL_RE.finditer(stripped):
             url = match.group(0).rstrip(".,;")
-            key = (url, line_no)
-            if key in seen:
+            if url in seen:
                 continue
-            seen.add(key)
+            seen.add(url)
             refs.append(LinkRef(text=url, url=url, line=line_no))
     return refs
 

@@ -13,13 +13,13 @@ fi
 source .github/owner-git.sh
 default_branch="$(git branch --show-current)"
 
-if ! git diff --quiet -- README.md; then
+if ! git diff --quiet -- README.md data; then
   existing=$(git ls-remote --heads origin "refs/heads/$branch")
   if [ -n "$existing" ]; then
     echo "Review branch already exists. Review and remove it before proposing more repairs."
   else
     git switch --quiet -c "$branch"
-    git add README.md
+    git add README.md data
     git commit --quiet -m "Replace dead links"
     git push origin "$branch"
     git switch --quiet "$default_branch"
