@@ -1,0 +1,160 @@
+---
+import Labels from "../components/Labels.astro";
+import Base from "../layouts/Base.astro";
+import { ACCESS, LEVELS, resources, topics } from "../lib/data.ts";
+
+const groups = [
+  { id: "level", title: "Level", options: Object.entries(LEVELS) },
+  { id: "access", title: "Cost", options: Object.entries(ACCESS).map(([id, info]) => [id, info.name]) },
+  { id: "topic", title: "Topic", options: topics.map((topic) => [topic, topic]) },
+] as const;
+const flags = [["start", "Needs no prior knowledge"], ["pick", "Editor's picks"], ["saved", "Saved by you"]];
+const text = (r: (typeof resources)[number]) => `${r.name} ${r.description} ${r.topic} ${r.level} ${ACCESS[r.access].name}`.toLowerCase();
+---
+<Base title="Library | Awesome AI Resources" description={`Search ${resources.length} AI courses, books, papers and tools by level, cost and topic.`} page="library">
+  <div class="wrap lib">
+    <h1>Library</h1>
+    <form class="search js-only" id="search" role="search">
+      <label class="sr" for="q">Search the library</label>
+      <input id="q" name="q" type="search" placeholder="Search by name or topic" autocomplete="off" />
+      <button type="button" class="btn quiet" id="open-filters">Filters</button>
+    </form>
+    <div class="cols">
+      <aside class="js-only" aria-label="Filters">
+        <div id="filters">
+          <fieldset>
+            <legend>Show only</legend>
+            {flags.map(([id, name]) => <label><input type="checkbox" name={id} />{name}</label>)}
+          </fieldset>
+          {groups.map((group) => (
+            <fieldset>
+              <legend>{group.title}</legend>
+              {group.options.map(([value, name]) => <label><input type="checkbox" name={group.id} value={value} />{name}<span></span></label>)}
+            </fieldset>
+          ))}
+        </div>
+      </aside>
+      <section aria-label="Results">
+        <div class="count">
+          <p id="count" role="status">{resources.length} results</p>
+          <button type="button" class="link" id="clear" hidden>Clear all filters</button>
+        </div>
+        <ul id="results">
+          {resources.map((r) => (
+            <li data-id={r.id} data-text={text(r)} data-level={r.level} data-access={r.access} data-topic={r.topic} data-start={r.requires.length ? undefined : ""} data-pick={r.pick ? "" : undefined}>
+              <a class="nm" href={r.url}>{r.name}</a>
+              <p class="ds">{r.description}</p>
+              <p class="meta"><Labels access={r.access} level={r.level} /><span>{r.topic}</span>{r.pick && <span class="pick">Editor's pick</span>}</p>
+              <button type="button" class="save js-only" aria-pressed="false" aria-label={`Save ${r.name}`}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z" /></svg></button>
+            </li>
+          ))}
+        </ul>
+        <div class="empty" hidden><p><strong>Nothing matches these filters.</strong></p><p>Try a shorter search, or remove a filter.</p></div>
+      </section>
+    </div>
+    <dialog id="sheet" aria-label="Filters"><button type="button" class="btn" id="close-filters">Show results</button></dialog>
+  </div>
+</Base>
+
+<script>
+  import { FLAGS, GROUPS, type Flag, type Group, type Item, emptyState, fromQuery, isVisible, toQuery } from "../lib/search.ts";
+  import { load, save } from "../lib/storage.ts";
+
+  const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const input = $<HTMLInputElement>("#q");
+  const filters = $("#filters");
+  const sheet = $<HTMLDialogElement>("#sheet");
+  const openFilters = $("#open-filters");
+  const closeFilters = $("#close-filters");
+  const clear = $<HTMLButtonElement>("#clear");
+  const boxes = [...filters.querySelectorAll<HTMLInputElement>("input")];
+  const isGroup = (name: string): name is Group => (GROUPS as readonly string[]).includes(name);
+
+  const rows = [...document.querySelectorAll<HTMLElement>("#results > li")].map((element) => {
+    const { id, text, level, access, topic, start, pick } = element.dataset;
+    const item = { id, text, level, access, topic, start: start !== undefined, pick: pick !== undefined } as Item;
+    return { element, item, button: element.querySelector<HTMLButtonElement>(".save")! };
+  });
+
+  let state = fromQuery(location.search);
+  let saved = load("saved");
+  const results = (count: number) => `${count} ${count === 1 ? "result" : "results"}`;
+
+  function draw() {
+    let count = 0;
+    for (const { element, item, button } of rows) {
+      element.hidden = !isVisible(item, state, saved);
+      if (!element.hidden) count++;
+      button.setAttribute("aria-pressed", String(saved.includes(item.id)));
+    }
+    for (const box of boxes) {
+      const name = box.name;
+      if (!isGroup(name)) {
+        box.checked = state[name as Flag];
+        continue;
+      }
+      box.checked = state[name].includes(box.value);
+      box.parentElement!.querySelector("span")!.textContent = String(
+        rows.filter(({ item }) => item[name] === box.value && isVisible(item, state, saved, name)).length,
+      );
+    }
+    const active = GROUPS.reduce((sum, g) => sum + state[g].length, 0) + FLAGS.filter((f) => state[f]).length;
+    $("#count").textContent = results(count);
+    $(".empty").hidden = count > 0;
+    clear.hidden = !active && !state.q.trim();
+    openFilters.textContent = active ? `Filters (${active})` : "Filters";
+    closeFilters.textContent = `Show ${results(count)}`;
+  }
+
+  function update() {
+    const query = toQuery(state);
+    history.replaceState(null, "", location.pathname + (query && `?${query}`));
+    draw();
+  }
+
+  input.value = state.q;
+  input.addEventListener("input", () => {
+    state.q = input.value;
+    update();
+  });
+  $("#search").addEventListener("submit", (event) => event.preventDefault());
+  filters.addEventListener("change", (event) => {
+    const box = event.target as HTMLInputElement;
+    if (isGroup(box.name)) {
+      const others = state[box.name].filter((value) => value !== box.value);
+      state[box.name] = box.checked ? [...others, box.value] : others;
+    } else {
+      state[box.name as Flag] = box.checked;
+    }
+    update();
+  });
+  for (const { item, button } of rows) {
+    button.addEventListener("click", () => {
+      saved = saved.includes(item.id) ? saved.filter((id) => id !== item.id) : [...saved, item.id];
+      save("saved", saved);
+      draw();
+    });
+  }
+  clear.addEventListener("click", () => {
+    state = emptyState();
+    input.value = "";
+    update();
+    input.focus();
+  });
+
+  // Small screens show the same filters in a dialog.
+  const home = filters.parentElement!;
+  openFilters.addEventListener("click", () => {
+    sheet.prepend(filters);
+    sheet.showModal();
+  });
+  closeFilters.addEventListener("click", () => sheet.close());
+  sheet.addEventListener("click", (event) => {
+    if (event.target === sheet) sheet.close();
+  });
+  sheet.addEventListener("close", () => home.append(filters));
+  // The dialog has no use on a wide screen, where the filters sit beside the list.
+  matchMedia("(min-width: 801px)").addEventListener("change", () => sheet.close());
+
+  draw();
+</script>

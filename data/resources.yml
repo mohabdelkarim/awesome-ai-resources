@@ -9,37 +9,134 @@
 # requires: what to know first. Leave it empty if nothing is needed.
 #           programming | python | math | ml | deep-learning | llm
 # pick:     editor's pick, chosen by the maintainer
+#
+# paths:    name, goal and needs are shown on the website, title and text in the README.
+#           website_only: true keeps a path out of the README.
+#           stop is the station on the website's map (website/src/lib/map.ts). Steps of
+#           different paths that share a stop are drawn as one station.
 
 paths:
   - id: zero-cost
     title: "Learn AI with $0"
+    name: "Start from zero"
+    goal: "Go from no experience to a question answering app that runs on your own computer, without paying for anything."
+    needs:
+      - "No experience"
+      - "A computer with a browser"
+      - "8 GB of memory and 10 GB of free disk space for the last step"
     checked: 2027-01-01
     text: "A full route from no experience to a working AI app. No step needs a payment, a credit card, a paid API key or your own GPU. You need a computer with a browser, and for the last step about 8 GB of memory and 10 GB of free disk space. Access was checked on the official pages on {checked}."
     steps:
       - title: "Learn Python"
+        stop: python
         resources: [cs50p]
         text: "Everything runs in the browser. A free edX account is needed only to submit your work, and you can skip the paid certificate."
       - title: "Learn Git"
+        stop: git
         resources: [pro-git]
         text: "Read the first three chapters, then put your CS50 project on a free GitHub account."
       - title: "Work with data"
+        stop: data
         resources: [pandas-tutorials, sqlbolt]
         text: "Clean one real CSV file and plot what you find."
       - title: "Get the math you need"
+        stop: math
         resources: [essence-of-linear-algebra, essence-of-calculus]
         text: "Watch both series. You can return to them whenever a later step feels unclear."
       - title: "Train your first models"
+        stop: ml
         resources: [google-ml-crash-course, islp]
         text: "The crash course exercises run in Google Colab. Use the free PDF of the book when you want more depth."
       - title: "Build neural networks"
+        stop: nn
         resources: [dive-into-deep-learning]
         text: "The first chapters run on a normal laptop. Later ones are faster on a free Colab GPU, which is not always available."
       - title: "Understand language models"
+        stop: llm
         resources: [hugging-face-llm-course]
         text: "The course is free and its notebooks open in Colab. A free Hugging Face account is needed for most of it."
       - title: "Build a RAG app on your computer"
+        stop: rag
         resources: [chroma, ollama]
         text: "Chroma creates its embeddings locally and Ollama runs a small open model, so no API key is needed. Without a GPU the answers are slower. Test the app on 20 questions of your own."
+
+  - id: ai-apps
+    website_only: true
+    title: "Build AI apps"
+    name: "Build AI apps"
+    goal: "Learn to build, test and secure apps on top of language models."
+    needs:
+      - "No experience"
+      - "A computer with a browser"
+    text: "A route to building apps with language models."
+    steps:
+      - title: "Learn Python"
+        stop: python
+        resources: [cs50p]
+        text: "Finish the problem sets. They matter more than the lectures."
+      - title: "Learn Git and the terminal"
+        stop: git
+        resources: [missing-semester, pro-git]
+        text: "Put every exercise from here on in a GitHub repository."
+      - title: "Work with APIs"
+        stop: apis
+        resources: [mdn-http, fastapi-tutorial]
+        text: "Build a small web API and call it from a second script."
+      - title: "Understand language models"
+        stop: llm
+        resources: [illustrated-transformer, prompt-engineering-guide]
+        text: "Learn what tokens, attention and context limits mean for your app."
+      - title: "Build a RAG app"
+        stop: rag
+        resources: [sentence-transformers, chroma, ollama]
+        text: "Answer questions over your own documents and score 20 answers by hand."
+      - title: "Build an agent"
+        stop: agents
+        resources: [hugging-face-agents-course, anthropic-building-effective-agents]
+        text: "Give a model two tools and a clear stopping rule."
+      - title: "Evaluate and secure it"
+        stop: eval
+        resources: [ragas, owasp-top-10-for-llm-applications]
+        text: "Write a test set, measure every change and check the main security risks."
+
+  - id: ml-engineer
+    website_only: true
+    title: "Become an ML engineer"
+    name: "Become an ML engineer"
+    goal: "Learn to train models on real data and keep them working in production."
+    needs:
+      - "No experience"
+      - "A computer with a browser"
+    text: "A route to training models and running them in production."
+    steps:
+      - title: "Learn Python"
+        stop: python
+        resources: [cs50p]
+        text: "Finish the problem sets. They matter more than the lectures."
+      - title: "Work with data"
+        stop: data
+        resources: [pandas-tutorials, numpy-basics, sqlbolt]
+        text: "Clean one real CSV file and plot what you find."
+      - title: "Get the math you need"
+        stop: math
+        resources: [essence-of-linear-algebra, essence-of-calculus]
+        text: "Aim to explain a gradient and a matrix product in your own words."
+      - title: "Train your first models"
+        stop: ml
+        resources: [islp, scikit-learn-user-guide, tiny-ml-lab]
+        text: "Compare a model with a simple baseline and write down where it fails."
+      - title: "Build neural networks"
+        stop: nn
+        resources: [zero-to-hero, dive-into-deep-learning]
+        text: "Write a small network in NumPy, then rebuild it in PyTorch."
+      - title: "Track your experiments"
+        stop: track
+        resources: [mlflow-documentation]
+        text: "Record the data, settings and score of every run."
+      - title: "Run a model in production"
+        stop: prod
+        resources: [made-with-ml, full-stack-deep-learning]
+        text: "Deploy one earlier project and watch how it behaves."
 
 sections:
   - title: "Learning roadmap"

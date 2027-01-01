@@ -29,6 +29,8 @@ ACCESS = {
 }
 REQUIRES = {"programming", "python", "math", "ml", "deep-learning", "llm"}
 REQUIRED_FIELDS = ("id", "name", "url", "description", "level", "access", "requires")
+PATH_FIELDS = ("id", "title", "name", "goal", "needs", "text", "steps")
+STEP_FIELDS = ("title", "stop", "text", "resources")
 # A free tier can shrink or ask for a card, so the zero cost path may not rely on one.
 ZERO_COST_ACCESS = {"free", "open-source"}
 
@@ -79,12 +81,29 @@ def problems(data: dict) -> list[str]:
         by_id[item["id"]] = item
         urls.add(url)
 
+    path_ids: set[str] = set()
     for path in data.get("paths", []):
-        for step in path["steps"]:
-            for ref in step["resources"]:
+        label = path.get("id", "path without id")
+        missing = [field for field in PATH_FIELDS if field not in path]
+        found += [f"{label}: missing {field}" for field in missing]
+        if label in path_ids:
+            found.append(f"{label}: duplicate path id")
+        path_ids.add(label)
+        stops: set[str] = set()
+        for number, step in enumerate(path.get("steps", []), start=1):
+            found += [
+                f"{label} step {number}: missing {field}"
+                for field in STEP_FIELDS
+                if field not in step
+            ]
+            stop = step.get("stop")
+            if stop in stops:
+                found.append(f"{label}: duplicate stop {stop}")
+            stops.add(stop)
+            for ref in step.get("resources", []):
                 if ref not in by_id:
-                    found.append(f"{path['id']}: unknown resource {ref}")
-                elif path["id"] == "zero-cost" and by_id[ref]["access"] not in ZERO_COST_ACCESS:
+                    found.append(f"{label}: unknown resource {ref}")
+                elif label == "zero-cost" and by_id[ref]["access"] not in ZERO_COST_ACCESS:
                     found.append(f"zero-cost: {ref} is not completely free")
     return found
 
@@ -107,6 +126,10 @@ def render_section(section: dict, depth: int = 2) -> str:
     return "\n\n".join(blocks)
 
 
+def readme_paths(data: dict) -> list[dict]:
+    return [path for path in data.get("paths", []) if not path.get("website_only")]
+
+
 def render_path(path: dict, by_id: dict[str, dict]) -> str:
     lines = [f"## {path['title']}", "", path["text"].replace("{checked}", str(path["checked"])), ""]
     for number, step in enumerate(path["steps"], start=1):
@@ -126,7 +149,7 @@ def render_contents(data: dict) -> str:
     def entry(node: dict, indent: str = "") -> str:
         return f"{indent}* [{node.get('short_title', node['title'])}](#{anchor(node['title'])})"
 
-    lines = [entry(path) for path in data.get("paths", [])]
+    lines = [entry(path) for path in readme_paths(data)]
     for section in data["sections"]:
         lines.append(entry(section))
         lines += [entry(child, "  ") for child in section.get("sections", [])]
@@ -138,7 +161,7 @@ def build_readme(data: dict) -> str:
     text = TEMPLATE_PATH.read_text(encoding="utf-8")
     parts = {
         "contents": render_contents(data),
-        "paths": "\n\n".join(render_path(path, by_id) for path in data.get("paths", [])),
+        "paths": "\n\n".join(render_path(path, by_id) for path in readme_paths(data)),
         "sections": "\n\n".join(render_section(section) for section in data["sections"]),
     }
     for name, value in parts.items():

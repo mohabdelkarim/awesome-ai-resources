@@ -45,13 +45,15 @@ Thanks for helping keep this list high-signal and trustworthy.
 
 If you cannot run Python, change only `data/resources.yml` and say so in the pull request. The README check will fail until the maintainer rebuilds it.
 
+The website in [website/](website/README.md) reads the same file, so you do not need to change it.
+
 ## Your own project
 
 You may suggest something you made. Say so in the pull request, and describe it without marketing language.
 
 ## License
 
-The list is released under [CC0 1.0](LICENSE). The code in `scripts/` is under the [MIT License](scripts/LICENSE). By contributing you agree to the same terms.
+The list is released under [CC0 1.0](LICENSE). The code in `scripts/` and `website/` is under the [MIT License](scripts/LICENSE). By contributing you agree to the same terms.
 
 ## Suggesting without a PR
 

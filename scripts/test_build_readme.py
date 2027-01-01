@@ -43,7 +43,10 @@ def zero_cost_path(*ids: str) -> dict:
         "title": "Learn AI with $0",
         "text": "Checked on {checked}.",
         "checked": "2027-01-01",
-        "steps": [{"title": "Start", "text": "Do it.", "resources": list(ids)}],
+        "name": "Start",
+        "goal": "Get going.",
+        "needs": ["A computer"],
+        "steps": [{"title": "Start", "stop": "start", "text": "Do it.", "resources": list(ids)}],
     }
 
 
@@ -102,6 +105,19 @@ class ValidationTest(unittest.TestCase):
             self.assertProblem(data, "zero-cost")
         self.assertEqual(problems(data_with(resource(), paths=[zero_cost_path("foo")])), [])
 
+    def test_path_with_missing_or_repeated_parts(self):
+        path = zero_cost_path("foo")
+        del path["goal"]
+        del path["steps"][0]["stop"]
+        self.assertProblem(data_with(resource(), paths=[path]), "zero-cost: missing goal")
+        self.assertProblem(data_with(resource(), paths=[path]), "step 1: missing stop")
+
+        path = zero_cost_path("foo")
+        path["steps"] *= 2
+        self.assertProblem(data_with(resource(), paths=[path]), "duplicate stop start")
+        twice = [zero_cost_path("foo"), zero_cost_path("foo")]
+        self.assertProblem(data_with(resource(), paths=twice), "duplicate path id")
+
 
 class RenderTest(unittest.TestCase):
     def test_resource_line(self):
@@ -109,6 +125,13 @@ class RenderTest(unittest.TestCase):
             render_resource(resource(access="open-source", pick=True)),
             "* [Foo](https://a.com/): A short description. `Beginner` `Open source` `Editor's pick`",
         )
+
+    def test_website_path_is_not_in_the_readme(self):
+        data = load_data(DATA_PATH)
+        before = build_readme(data)
+        extra = {**copy.deepcopy(data["paths"][0]), "id": "extra", "website_only": True}
+        data["paths"].append({**extra, "title": "Only on the website"})
+        self.assertEqual(build_readme(data), before)
 
     def test_changing_the_data_changes_the_readme(self):
         data = load_data(DATA_PATH)

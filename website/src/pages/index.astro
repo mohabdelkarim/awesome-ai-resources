@@ -1,0 +1,94 @@
+---
+import Labels from "../components/Labels.astro";
+import PathMap from "../components/PathMap.astro";
+import Base from "../layouts/Base.astro";
+import { ACCESS, type Resource, link, paths, resources } from "../lib/data.ts";
+import { LINES } from "../lib/map.ts";
+
+const library = (query: Record<string, string>) => link(`library/?${new URLSearchParams(query)}`);
+const quick = [
+  ["Needs no experience", { start: "1", level: "beginner" }],
+  ["RAG", { q: "rag" }],
+  ["Run models on your computer", { topic: "Local AI" }],
+  ["Data analysis", { topic: "Data analysis" }],
+  ["Editor's picks", { pick: "1" }],
+] as const;
+const access = Object.entries(ACCESS).map(([id, info]) => ({
+  id: id as Resource["access"], ...info, count: resources.filter((r) => r.access === id).length,
+}));
+---
+<Base title="Awesome AI Resources | Learn AI for free" description={`Three learning paths through ${resources.length} AI courses, books and tools, each with a clear label for what is free.`}>
+  <section class="hero wrap">
+    <h1>Learn AI for free.<br />Know what to learn next.</h1>
+    <p class="lead">Three routes through the best free courses, books and tools. Pick where you want to end up and follow the line.</p>
+  </section>
+
+  <section class="wrap maps" aria-labelledby="map-title">
+    <h2 id="map-title" class="sr">Map of the learning paths</h2>
+    <div class="picker js-only" role="group" aria-label="Choose a path">
+      {paths.map((path, i) => (
+        <button type="button" class={`k${LINES[path.id]}`} value={path.id} data-line={LINES[path.id]} aria-pressed={i === 0 ? "true" : "false"}><i></i>{path.name}</button>
+      ))}
+    </div>
+    <PathMap />
+    <div id="picked" aria-live="polite">
+      {paths.map((path, i) => (
+        <div class={`card k${LINES[path.id]}`} data-path={path.id} hidden={i > 0}>
+          <div><h3>{path.name}</h3><p>{path.goal} {path.steps.length} steps.</p></div>
+          <a class="btn" href={link(`paths/${path.id}/`)}>Open this path</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="find">
+    <div class="wrap">
+      <h2>Looking for something specific?</h2>
+      <form action={link("library/")} class="search js-only" role="search">
+        <label class="sr" for="q">Search the library</label>
+        <input id="q" name="q" type="search" placeholder={`Search ${resources.length} entries`} autocomplete="off" />
+        <button class="btn">Search</button>
+      </form>
+      <ul class="quick">{quick.map(([name, query]) => <li><a href={library(query)}>{name}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap honest">
+    <h2>Free should mean free</h2>
+    <p class="lead">Every entry says what you can use without paying, so you find out before you sign up.</p>
+    <dl>
+      {access.map((item) => (
+        <div>
+          <dt><Labels access={item.id} /><a href={library({ access: item.id })} aria-label={`Show ${item.count} entries: ${item.name}`}>{item.count} entries</a></dt>
+          <dd>{item.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</Base>
+
+<script>
+  import { load } from "../lib/storage.ts";
+
+  const all = <T extends Element>(selector: string) => [...document.querySelectorAll<T>(selector)];
+  const buttons = all<HTMLButtonElement>(".picker button");
+  const cards = all<HTMLElement>("#picked .card");
+
+  for (const card of cards) {
+    if (load(`done:${card.dataset.path}`).length) card.querySelector(".btn")!.textContent = "Continue this path";
+  }
+
+  function choose(button: HTMLButtonElement) {
+    const id = button.value;
+    for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+    for (const card of cards) card.hidden = card.dataset.path !== id;
+    for (const track of all<SVGElement>("#map .ln")) track.classList.toggle("off", track.dataset.line !== button.dataset.line);
+    for (const stop of all<HTMLElement>("#map .stop")) {
+      const on = stop.dataset.paths!.split(" ");
+      stop.classList.toggle("off", !on.includes(id));
+      const href = stop.getAttribute("href")!;
+      stop.setAttribute("href", href.replace(/paths\/[^/]+/, `paths/${on.includes(id) ? id : on[0]}`));
+    }
+  }
+  for (const button of buttons) button.addEventListener("click", () => choose(button));
+</script>
