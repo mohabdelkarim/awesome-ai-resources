@@ -25,6 +25,7 @@ from verify_links import (  # noqa: E402
     LinkRef,
     check_url,
     extract_links,
+    recheck_unconfirmed,
     repo_root,
     review_warning,
 )
@@ -153,22 +154,36 @@ def write_report(
     path: Path,
     repairs: list[Repair],
     checked: int,
-    alive: int,
+    confirmed: int,
     warnings: list[tuple[LinkRef, str]],
+    unconfirmed: list[CheckResult] | None = None,
 ) -> None:
+    unconfirmed = unconfirmed or []
     lines = [
         f"# Link report: {date.today().isoformat()}",
         "",
         f"* Checked: **{checked}**",
-        f"* Alive: **{alive}**",
+        f"* Confirmed: **{confirmed}**",
+        f"* Not confirmed: **{len(unconfirmed)}**",
         f"* Dead found: **{len(repairs)}**",
         f"* Suggested: **{sum(1 for r in repairs if r.status == 'suggested')}**",
         f"* Unresolved: **{sum(1 for r in repairs if r.status == 'unresolved')}**",
         f"* Needs review: **{len(warnings)}**",
         "",
     ]
-    if not repairs and not warnings:
+    if not repairs and not warnings and not unconfirmed:
         lines.append("All links healthy. No action needed.")
+    if unconfirmed:
+        lines.extend([
+            "## Not confirmed",
+            "",
+            "These sites answered but blocked the script. Open them in a browser to check.",
+            "",
+        ])
+        lines.extend(
+            f"* L{r.ref.line} {r.ref.text}: `{r.ref.url}` ({r.detail})" for r in unconfirmed
+        )
+        lines.append("")
     if warnings:
         lines.extend(["## Needs review", ""])
         lines.extend(f"* L{ref.line} {ref.text}: `{ref.url}` ({why})" for ref, why in warnings)
@@ -190,9 +205,10 @@ def write_report(
 def build_telegram_message(
     *,
     checked: int,
-    alive: int,
+    confirmed: int,
     repairs: list[Repair],
     warnings: list[tuple[LinkRef, str]],
+    unconfirmed: list[CheckResult],
     repo_url: str,
 ) -> str:
     suggested = [r for r in repairs if r.status == "suggested"]
@@ -201,15 +217,19 @@ def build_telegram_message(
         "Awesome AI Resources - Link Check",
         f"Date: {date.today().isoformat()}",
         f"Checked: {checked}",
-        f"Alive: {alive}",
+        f"Confirmed: {confirmed}",
+        f"Not confirmed: {len(unconfirmed)}",
         f"Dead: {len(repairs)}",
         f"Suggested: {len(suggested)}",
         f"Unresolved: {len(unresolved)}",
         f"Needs review: {len(warnings)}",
         "",
     ]
-    if not repairs and not warnings:
+    if not repairs and not warnings and not unconfirmed:
         lines.append("Status: all links healthy.")
+    if unconfirmed:
+        lines.append("Not confirmed (open in a browser):")
+        lines.extend(f"- {r.ref.text}: {r.detail}" for r in unconfirmed[:10])
     if warnings:
         lines.append("Needs review:")
         lines.extend(f"- {ref.text}: {why}" for ref, why in warnings[:10])
@@ -277,10 +297,11 @@ def main() -> int:
     print(f"Checking {len(refs)} links...")
     results: list[CheckResult] = []
     for ref in refs:
-        result = check_url(ref)
-        results.append(result)
-        mark = "OK" if result.ok else "DEAD"
-        print(f"[{mark}] L{ref.line}: {ref.url}")
+        results.append(check_url(ref))
+    results = recheck_unconfirmed(results)
+    for result in results:
+        mark = "OK" if result.confirmed else "NOT CONFIRMED" if result.ok else "DEAD"
+        print(f"[{mark}] L{result.ref.line}: {result.ref.url}")
 
     warnings: list[tuple[LinkRef, str]] = []
     for result in results:
@@ -290,12 +311,15 @@ def main() -> int:
             print(f"[REVIEW] L{result.ref.line}: {result.ref.url} ({why})")
 
     dead = [r for r in results if not r.ok]
-    alive_count = len(results) - len(dead)
+    unconfirmed = [r for r in results if r.ok and not r.confirmed]
+    confirmed_count = sum(1 for r in results if r.confirmed)
     repairs: list[Repair] = []
     exit_code = 0
 
     if not dead:
-        write_report(report_path, repairs, len(results), alive_count, warnings)
+        write_report(
+            report_path, repairs, len(results), confirmed_count, warnings, unconfirmed
+        )
         print("No dead links.")
     else:
         api_key = os.environ.get("GROQ_API_KEY", "").strip()
@@ -312,7 +336,9 @@ def main() -> int:
                         status="unresolved",
                     )
                 )
-            write_report(report_path, repairs, len(results), alive_count, warnings)
+            write_report(
+                report_path, repairs, len(results), confirmed_count, warnings, unconfirmed
+            )
             exit_code = 1
         else:
             updated = markdown
@@ -342,14 +368,14 @@ def main() -> int:
                 probe = check_url(
                     LinkRef(text=result.ref.text, url=suggestion, line=result.ref.line)
                 )
-                if not probe.ok:
+                if not probe.confirmed:
                     repairs.append(
                         Repair(
                             old_url=result.ref.url,
                             new_url=suggestion,
                             title=result.ref.text,
                             line=result.ref.line,
-                            reason=f"Suggested URL also dead ({probe.error or probe.status})",
+                            reason=f"Suggested URL could not be confirmed ({probe.detail})",
                             status="unresolved",
                         )
                     )
@@ -372,14 +398,17 @@ def main() -> int:
                 readme_path.write_text(updated, encoding="utf-8")
                 print("README.md updated.")
 
-            write_report(report_path, repairs, len(results), alive_count, warnings)
+            write_report(
+                report_path, repairs, len(results), confirmed_count, warnings, unconfirmed
+            )
             print(f"Wrote {report_path.name}")
 
     message = build_telegram_message(
         checked=len(results),
-        alive=alive_count,
+        confirmed=confirmed_count,
         repairs=repairs,
         warnings=warnings,
+        unconfirmed=unconfirmed,
         repo_url=repo_url,
     )
     send_telegram_message(message)

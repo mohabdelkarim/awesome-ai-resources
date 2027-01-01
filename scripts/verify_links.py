@@ -10,6 +10,7 @@ import os
 import re
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -23,7 +24,8 @@ USER_AGENT = (
     "+https://github.com/mohabdelkarim/awesome-ai-resources)"
 )
 
-# Treat rate-limits / soft blocks as "alive" (host is reachable).
+# The server answered but refused the script. The link is not dead, yet the page
+# was never seen, so these are reported as "not confirmed" instead of healthy.
 SOFT_OK_STATUSES = {401, 403, 429}
 
 GITHUB_REPO_RE = re.compile(r"https://github\.com/((?!features/)[^/\s#?]+/[^/\s#?]+)/?$")
@@ -54,6 +56,15 @@ class CheckResult:
     status: int | None
     error: str | None
     final_url: str | None = None
+
+    @property
+    def confirmed(self) -> bool:
+        """True only if the page itself was served."""
+        return self.ok and self.status not in SOFT_OK_STATUSES
+
+    @property
+    def detail(self) -> str:
+        return f"HTTP {self.status}" if self.status else self.error or "no answer"
 
 
 def repo_root() -> Path:
@@ -112,7 +123,7 @@ def check_url(ref: LinkRef, timeout: float = 20.0) -> CheckResult:
             if method == "HEAD" and exc.code in {403, 405, 501}:
                 continue
             if exc.code in SOFT_OK_STATUSES:
-                # Reachable but gated / rate-limited; count as alive
+                # Reachable but gated / rate-limited: not dead, not confirmed
                 return CheckResult(ref=ref, ok=True, status=exc.code, error=None)
             if method == "HEAD":
                 continue
@@ -122,6 +133,14 @@ def check_url(ref: LinkRef, timeout: float = 20.0) -> CheckResult:
                 continue
             return CheckResult(ref=ref, ok=False, status=None, error=str(exc))
     return CheckResult(ref=ref, ok=False, status=None, error="unreachable")
+
+
+def recheck_unconfirmed(results: list[CheckResult], delay: float = 60.0) -> list[CheckResult]:
+    """Check failed and blocked links once more, so a brief outage is not a dead link."""
+    if all(result.confirmed for result in results):
+        return results
+    time.sleep(delay)
+    return [result if result.confirmed else check_url(result.ref) for result in results]
 
 
 def _site(url: str) -> str:
@@ -198,14 +217,18 @@ def main() -> int:
 
     results.sort(key=lambda r: (r.ref.line, r.ref.url))
     dead = [r for r in results if not r.ok]
-    alive = [r for r in results if r.ok]
+    confirmed = [r for r in results if r.confirmed]
+    unconfirmed = len(results) - len(confirmed) - len(dead)
 
     for result in results:
-        mark = "OK " if result.ok else "DEAD"
+        mark = "OK " if result.confirmed else "????" if result.ok else "DEAD"
         detail = result.status if result.status is not None else result.error
         print(f"[{mark}] L{result.ref.line}: {result.ref.url} ({detail})")
 
-    print(f"\nAlive: {len(alive)} | Dead: {len(dead)} | Total: {len(results)}")
+    print(
+        f"\nConfirmed: {len(confirmed)} | Not confirmed: {unconfirmed} | "
+        f"Dead: {len(dead)} | Total: {len(results)}"
+    )
     if dead:
         print("\nDead links:")
         for result in dead:

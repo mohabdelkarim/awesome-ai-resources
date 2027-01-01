@@ -4,15 +4,112 @@ import re
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_and_repair_links import replace_url, write_report  # noqa: E402
-from verify_links import CheckResult, LinkRef, moved_warning, repo_root  # noqa: E402
+import check_and_repair_links as repair  # noqa: E402
+import verify_links  # noqa: E402
+from check_and_repair_links import build_telegram_message, replace_url, write_report  # noqa: E402
+from verify_links import (  # noqa: E402
+    CheckResult,
+    LinkRef,
+    check_url,
+    moved_warning,
+    recheck_unconfirmed,
+    repo_root,
+)
 
 
 def result(old: str, new: str) -> CheckResult:
     return CheckResult(LinkRef("x", old, 1), True, 200, None, new)
+
+
+def answered(status: int | None) -> CheckResult:
+    """A result as check_url would build it for this HTTP status."""
+    ok = status in {200, 401, 403, 429}
+    return CheckResult(LinkRef("Foo", "https://a.com", 3), ok, status, None)
+
+
+class StatusTest(unittest.TestCase):
+    def check(self, status: int) -> CheckResult:
+        error = urllib.error.HTTPError("https://a.com", status, "x", None, None)
+        with mock.patch.object(verify_links.urllib.request, "urlopen", side_effect=error):
+            return check_url(LinkRef("Foo", "https://a.com", 3))
+
+    def test_blocked_requests_are_neither_confirmed_nor_dead(self):
+        for status in (401, 403, 429):
+            result = self.check(status)
+            self.assertTrue(result.ok, status)
+            self.assertFalse(result.confirmed, status)
+
+    def test_missing_and_failing_pages_are_dead(self):
+        for status in (404, 410, 503):
+            result = self.check(status)
+            self.assertFalse(result.ok, status)
+            self.assertFalse(result.confirmed, status)
+
+
+class RecheckTest(unittest.TestCase):
+    def test_only_unconfirmed_links_are_checked_again(self):
+        good, flaky = answered(200), answered(503)
+        recovered = answered(200)
+        with mock.patch.object(verify_links, "check_url", return_value=recovered) as check:
+            results = recheck_unconfirmed([good, flaky], delay=0)
+        check.assert_called_once_with(flaky.ref)
+        self.assertIs(results[0], good)
+        self.assertIs(results[1], recovered)
+
+    def test_no_wait_when_everything_is_confirmed(self):
+        with mock.patch.object(verify_links.time, "sleep") as sleep:
+            recheck_unconfirmed([answered(200)], delay=60)
+        sleep.assert_not_called()
+
+
+class RepairFlowTest(unittest.TestCase):
+    """Run the whole weekly check offline against a temporary README."""
+
+    def run_main(self, first: int, second: int, suggestion_status: int = 200):
+        old = "https://a.com/x"
+        answers = iter([first, second, suggestion_status])
+
+        def fake_check(ref, timeout=20.0):
+            result = answered(next(answers))
+            result.ref = ref
+            return result
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "README.md").write_text(f"* [Foo]({old}): Bar.\n", encoding="utf-8")
+            with (
+                mock.patch.object(repair, "repo_root", return_value=root),
+                mock.patch.object(repair, "load_dotenv"),
+                mock.patch.object(repair, "send_telegram_message"),
+                mock.patch.object(repair, "review_warning", return_value=None),
+                mock.patch.object(repair, "check_url", side_effect=fake_check),
+                mock.patch.object(verify_links, "check_url", side_effect=fake_check),
+                mock.patch.object(verify_links.time, "sleep"),
+                mock.patch.dict(repair.os.environ, {"GROQ_API_KEY": "test"}),
+                mock.patch.object(
+                    repair, "groq_suggest_replacement", return_value="https://b.org/"
+                ) as suggest,
+            ):
+                repair.main()
+            return suggest, (root / "README.md").read_text(encoding="utf-8")
+
+    def test_one_failure_does_not_ask_for_a_replacement(self):
+        suggest, readme = self.run_main(503, 200)
+        suggest.assert_not_called()
+        self.assertIn("https://a.com/x", readme)
+
+    def test_two_failures_suggest_a_replacement(self):
+        _, readme = self.run_main(404, 404)
+        self.assertIn("https://b.org/", readme)
+
+    def test_blocked_suggestion_is_not_used(self):
+        _, readme = self.run_main(404, 404, suggestion_status=403)
+        self.assertIn("https://a.com/x", readme)
 
 
 class ReplaceUrlTest(unittest.TestCase):
@@ -55,6 +152,23 @@ class ReportTest(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
         self.assertIn("## Needs review", text)
         self.assertNotIn("All links healthy", text)
+
+    def test_unconfirmed_links_are_listed_and_prevent_healthy_message(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "r.md"
+            write_report(path, [], 2, 1, [], [answered(403)])
+            text = path.read_text(encoding="utf-8")
+        self.assertIn("* Not confirmed: **1**", text)
+        self.assertIn("`https://a.com` (HTTP 403)", text)
+        self.assertNotIn("All links healthy", text)
+
+    def test_telegram_message_reports_unconfirmed_links(self):
+        text = build_telegram_message(
+            checked=2, confirmed=1, repairs=[], warnings=[],
+            unconfirmed=[answered(403)], repo_url="https://example.com",
+        )
+        self.assertIn("Not confirmed: 1", text)
+        self.assertNotIn("all links healthy", text)
 
 
 class ReadmeFormatTest(unittest.TestCase):
