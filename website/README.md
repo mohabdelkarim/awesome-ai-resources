@@ -27,4 +27,10 @@ npm run test:site
 
 Progress and saved entries stay in the visitor's browser. The site has no accounts, cookies or analytics, and it loads nothing from other sites.
 
+## Publishing
+
+The **Publish website** workflow builds the site and sends it to GitHub Pages when the data or the website changes on `main`. It can also be started by hand from the Actions tab. It runs the tests first and never commits to the repository.
+
+To undo a bad release, revert the commit on `main`. The workflow then publishes the earlier version again.
+
 The code is under the [MIT License](../scripts/LICENSE). The font is Overpass, under the SIL Open Font License.
