@@ -1,7 +1,7 @@
-# Link report: 2026-12-22
+# Link report: 2027-01-01
 
-* Checked: **140**
-* Alive: **140**
+* Checked: **137**
+* Alive: **137**
 * Dead found: **0**
 * Suggested: **0**
 * Unresolved: **0**
