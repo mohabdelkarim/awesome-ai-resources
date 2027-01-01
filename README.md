@@ -251,6 +251,12 @@ Pick one area and finish something. Made With ML is a good start if you want to 
 * [AI Engineer](https://ai.engineer/): Conferences and recorded talks for AI builders. `Intermediate`
 * [LangChain Discord](https://discord.gg/langchain): LangChain community. `Intermediate`
 
+## Quick tour
+
+Start with the [learning roadmap](#learning-roadmap). Choose one topic, finish one exercise and explain the result before moving to the next section.
+
+For a short reading list after the foundations, try [AI Paper Scout](https://github.com/mohabdelkarim/ai-paper-scout).
+
 ## Contributing
 
 Suggestions are welcome. [contributing.md](contributing.md) explains what fits and how to format an entry. If you don't want to open a pull request, open an issue instead.
