@@ -4,6 +4,8 @@
 
 Free courses, books, papers and tools for learning AI, in the order you would study them: Python and math first, then machine learning, deep learning, language models and agents.
 
+**[Open the website](https://mohabdelkarim.github.io/awesome-ai-resources/)** to search the list, follow one of three learning paths and keep track of your progress.
+
 You don't need every link. Each stage names one place to start and something to build before you go on. If you already know the basics, skip ahead.
 
 Most of the list is free, and nothing is pirated. Where only part of something is free, the entry says so. Guides and docs are free to read, but running their examples against a hosted model can cost money. A script checks the links every Thursday, and the latest result is in [link-health-report.md](link-health-report.md).
@@ -40,6 +42,12 @@ The last label shows what you can use without paying:
 * `Free tier`: a hosted service with a free plan or allowance
 * `Partly free`: useful free material, the rest is paid
 * `Preview only`: just a sample
+
+## Quick tour
+
+Start with the [learning roadmap](#learning-roadmap). Choose one topic, finish one exercise and explain the result before moving to the next section.
+
+For a short reading list after the foundations, try [AI Paper Scout](https://github.com/mohabdelkarim/ai-paper-scout).
 
 ## Learn AI with $0
 
@@ -320,27 +328,15 @@ Pick one area and finish something. Made With ML is a good start if you want to 
 
 * [r/MachineLearning](https://www.reddit.com/r/MachineLearning/): Large research/discussion subreddit. `Intermediate` `Free`
 * [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/): Local models, quantization, tooling. `Intermediate` `Free`
-* [Hugging Face Discord](https://discord.com/invite/hugging-face): Official HF community. `Beginner` `Free`
+* [Hugging Face Discord](https://huggingface.co/join/discord): Official HF community. `Beginner` `Free`
 * [EleutherAI Discord](https://discord.gg/eleutherai): Open ML research community. `Advanced` `Free`
 * [PyTorch Forums](https://discuss.pytorch.org/): Official PyTorch Q&A. `Beginner` `Free`
 * [Latent Space community](https://www.latent.space/): AI eng podcast and community hub. `Intermediate` `Partly free`
 * [AI Engineer](https://ai.engineer/): Conferences and recorded talks for AI builders. `Intermediate` `Partly free`
 * [LangChain Discord](https://discord.gg/langchain): LangChain community. `Intermediate` `Free`
 
-## Quick tour
-
-Start with the [learning roadmap](#learning-roadmap). Choose one topic, finish one exercise and explain the result before moving to the next section.
-
-For a short reading list after the foundations, try [AI Paper Scout](https://github.com/mohabdelkarim/ai-paper-scout).
-
 ## Contributing
 
 Suggestions are welcome. [contributing.md](contributing.md) explains what fits and how to format an entry. If you don't want to open a pull request, open an issue instead.
 
 Maintained by [Mohamed Abdelkarim](https://github.com/mohabdelkarim).
-
-## Scheduled publishing
-
-Scheduled Git writes require the repository secret `PUSH_TOKEN`. The workflow checks the account, primary verified email, remote and branch before publishing through the GitHub CLI. A missing or mismatched credential stops publication. Checkout credentials are never reused for pushes.
-
-For a fork, review the repository and owner checks in the workflow and `.github/owner-git.sh` before enabling scheduled writes. Use a token limited to the intended repository with Contents read/write and Email addresses read. Grant issue or pull request permissions only if you use those features.

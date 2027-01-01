@@ -31,6 +31,10 @@ SOFT_OK_STATUSES = {401, 403, 429}
 GITHUB_REPO_RE = re.compile(r"https://github\.com/((?!features/)[^/\s#?]+/[^/\s#?]+)/?$")
 # Short links that redirect to another domain by design.
 EXPECTED_REDIRECT_HOSTS = {"awesome.re", "discord.gg"}
+EXPECTED_REDIRECT_URLS = {"https://huggingface.co/join/discord"}
+
+DISCORD_INVITE_RE = re.compile(r"https://(?:discord\.gg|(?:www\.)?discord\.com/invite)/([\w-]+)")
+YOUTUBE_RE = re.compile(r"https://www\.youtube\.com/(?:playlist|watch)\?")
 
 
 def ssl_context() -> ssl.SSLContext:
@@ -91,6 +95,31 @@ def extract_links(markdown: str) -> list[LinkRef]:
     return refs
 
 
+def lookup_url(url: str) -> str | None:
+    """Address that tells whether a Discord invite or YouTube link still exists."""
+    if match := DISCORD_INVITE_RE.match(url):
+        return f"https://discord.com/api/v10/invites/{match.group(1)}"
+    if YOUTUBE_RE.match(url):
+        query = urllib.parse.urlencode({"url": url, "format": "json"})
+        return f"https://www.youtube.com/oembed?{query}"
+    return None
+
+
+def hidden_failure(ref: LinkRef, final_url: str, timeout: float) -> int | None:
+    """These sites serve a 200 page for missing content. Return the real status."""
+    lookup = lookup_url(final_url) or lookup_url(ref.url)
+    if not lookup:
+        return None
+    request = urllib.request.Request(lookup, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout, context=ssl_context()):
+            return None
+    except urllib.error.HTTPError as exc:
+        return exc.code if exc.code in {400, 404} else None
+    except Exception:  # noqa: BLE001 - a failed lookup proves nothing about the link
+        return None
+
+
 def check_url(ref: LinkRef, timeout: float = 20.0) -> CheckResult:
     headers = {"User-Agent": USER_AGENT, "Accept": "*/*"}
     context = ssl_context()
@@ -100,6 +129,9 @@ def check_url(ref: LinkRef, timeout: float = 20.0) -> CheckResult:
             with urllib.request.urlopen(request, timeout=timeout, context=context) as response:
                 status = getattr(response, "status", None) or response.getcode()
                 if 200 <= int(status) < 400:
+                    if missing := hidden_failure(ref, response.geturl(), timeout):
+                        error = f"The page opens, but its content is gone (HTTP {missing})"
+                        return CheckResult(ref=ref, ok=False, status=missing, error=error)
                     return CheckResult(
                         ref=ref,
                         ok=True,
@@ -152,7 +184,8 @@ def moved_warning(result: CheckResult) -> str | None:
     old, new = result.ref.url, result.final_url
     if not result.ok or not new:
         return None
-    if urllib.parse.urlsplit(old).hostname in EXPECTED_REDIRECT_HOSTS:
+    host = urllib.parse.urlsplit(old).hostname
+    if old in EXPECTED_REDIRECT_URLS or host in EXPECTED_REDIRECT_HOSTS:
         return None
     old_repo, new_repo = GITHUB_REPO_RE.match(old), GITHUB_REPO_RE.match(new)
     if old_repo and new_repo and old_repo.group(1).lower() != new_repo.group(1).lower():

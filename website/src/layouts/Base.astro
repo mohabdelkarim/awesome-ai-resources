@@ -26,6 +26,10 @@ const current = (name: string) => (page === name ? "page" : undefined);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(preview.src, Astro.site)} />
+    <meta property="og:image:width" content={String(preview.width)} />
+    <meta property="og:image:height" content={String(preview.height)} />
+    <meta property="og:image:alt" content="Awesome AI Resources: three learning paths drawn as a map with shared stations" />
+    <meta property="og:site_name" content="Awesome AI Resources" />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       document.documentElement.classList.add("js");
@@ -57,7 +61,7 @@ const current = (name: string) => (page === name ? "page" : undefined);
     <footer>
       <div class="wrap">
         <p>The list is free to copy under CC0. Found a mistake or a dead link? <a href={`${REPO}/issues`}>Tell us on GitHub</a>.</p>
-        <p>Maintained by <a href="https://github.com/mohabdelkarim">Mohamed Abdelkarim</a></p>
+        <p>Maintained by <a href="https://www.mohabdelkarim.com/">Mohamed Abdelkarim</a></p>
       </div>
     </footer>
     <script>
