@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Weekly link check: verify README URLs, suggest replacements via Groq, notify Telegram.
 
-Replacements are written to the local README.md. The workflow publishes them on a
-separate branch for review; they never go straight to main.
+Replacements are written to the files in data/, and README.md is rebuilt from them. The
+workflow publishes them on a separate branch for review; they never go straight to main.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ from pathlib import Path
 
 # Reuse verification helpers
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_readme import run as rebuild_readme  # noqa: E402
 from verify_links import (  # noqa: E402
     CheckResult,
     LinkRef,
@@ -341,7 +342,9 @@ def main() -> int:
             )
             exit_code = 1
         else:
-            updated = markdown
+            sources = [root / "data" / "resources.yml", root / "data" / "readme-template.md"]
+            original = {path: path.read_text(encoding="utf-8") for path in sources}
+            updated = dict(original)
             for result in dead:
                 section = section_for_line(markdown, result.ref.line)
                 err = result.error or f"HTTP {result.status}"
@@ -365,6 +368,20 @@ def main() -> int:
                     )
                     continue
 
+                known = {ref.url.rstrip("/") for ref in refs}
+                if not suggestion.startswith("https://") or suggestion.rstrip("/") in known:
+                    repairs.append(
+                        Repair(
+                            old_url=result.ref.url,
+                            new_url=suggestion,
+                            title=result.ref.text,
+                            line=result.ref.line,
+                            reason="Suggested URL is already in the list or not https",
+                            status="unresolved",
+                        )
+                    )
+                    continue
+
                 probe = check_url(
                     LinkRef(text=result.ref.text, url=suggestion, line=result.ref.line)
                 )
@@ -381,7 +398,10 @@ def main() -> int:
                     )
                     continue
 
-                updated = replace_url(updated, result.ref.url, suggestion)
+                updated = {
+                    path: replace_url(text, result.ref.url, suggestion)
+                    for path, text in updated.items()
+                }
                 repairs.append(
                     Repair(
                         old_url=result.ref.url,
@@ -394,9 +414,11 @@ def main() -> int:
                 )
                 print(f"Suggested: {result.ref.url} -> {suggestion}")
 
-            if updated != markdown:
-                readme_path.write_text(updated, encoding="utf-8")
-                print("README.md updated.")
+            if updated != original:
+                for path, text in updated.items():
+                    path.write_text(text, encoding="utf-8", newline="\n")
+                if rebuild_readme():
+                    raise RuntimeError("README.md could not be rebuilt from the suggested links")
 
             write_report(
                 report_path, repairs, len(results), confirmed_count, warnings, unconfirmed

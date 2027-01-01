@@ -16,6 +16,7 @@ from verify_links import (  # noqa: E402
     CheckResult,
     LinkRef,
     check_url,
+    extract_links,
     moved_warning,
     recheck_unconfirmed,
     repo_root,
@@ -51,6 +52,15 @@ class StatusTest(unittest.TestCase):
             self.assertFalse(result.confirmed, status)
 
 
+class ExtractLinksTest(unittest.TestCase):
+    def test_a_url_used_twice_is_checked_once(self):
+        text = "1. [A](https://a.com/)\n* [A](https://a.com/): Foo. https://b.com/"
+        self.assertEqual(
+            [(ref.url, ref.line) for ref in extract_links(text)],
+            [("https://a.com/", 1), ("https://b.com/", 2)],
+        )
+
+
 class RecheckTest(unittest.TestCase):
     def test_only_unconfirmed_links_are_checked_again(self):
         good, flaky = answered(200), answered(503)
@@ -68,9 +78,12 @@ class RecheckTest(unittest.TestCase):
 
 
 class RepairFlowTest(unittest.TestCase):
-    """Run the whole weekly check offline against a temporary README."""
+    """Run the whole weekly check offline against a temporary repository."""
 
-    def run_main(self, first: int, second: int, suggestion_status: int = 200):
+    def run_main(
+        self, first: int, second: int, suggestion_status: int = 200,
+        suggestion: str = "https://b.org/",
+    ):
         old = "https://a.com/x"
         answers = iter([first, second, suggestion_status])
 
@@ -81,35 +94,48 @@ class RepairFlowTest(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            (root / "data").mkdir()
+            source = root / "data" / "resources.yml"
+            source.write_text(f"url: {old}\n", encoding="utf-8")
+            (root / "data" / "readme-template.md").write_text("Foo\n", encoding="utf-8")
             (root / "README.md").write_text(f"* [Foo]({old}): Bar.\n", encoding="utf-8")
             with (
                 mock.patch.object(repair, "repo_root", return_value=root),
                 mock.patch.object(repair, "load_dotenv"),
                 mock.patch.object(repair, "send_telegram_message"),
                 mock.patch.object(repair, "review_warning", return_value=None),
+                mock.patch.object(repair, "rebuild_readme", return_value=0) as rebuild,
                 mock.patch.object(repair, "check_url", side_effect=fake_check),
                 mock.patch.object(verify_links, "check_url", side_effect=fake_check),
                 mock.patch.object(verify_links.time, "sleep"),
                 mock.patch.dict(repair.os.environ, {"GROQ_API_KEY": "test"}),
                 mock.patch.object(
-                    repair, "groq_suggest_replacement", return_value="https://b.org/"
+                    repair, "groq_suggest_replacement", return_value=suggestion
                 ) as suggest,
             ):
                 repair.main()
-            return suggest, (root / "README.md").read_text(encoding="utf-8")
+            text = source.read_text(encoding="utf-8")
+            # The README is rebuilt only when its source changed.
+            self.assertEqual(rebuild.called, old not in text)
+            return suggest, text
 
     def test_one_failure_does_not_ask_for_a_replacement(self):
-        suggest, readme = self.run_main(503, 200)
+        suggest, data = self.run_main(503, 200)
         suggest.assert_not_called()
-        self.assertIn("https://a.com/x", readme)
+        self.assertIn("https://a.com/x", data)
 
     def test_two_failures_suggest_a_replacement(self):
-        _, readme = self.run_main(404, 404)
-        self.assertIn("https://b.org/", readme)
+        _, data = self.run_main(404, 404)
+        self.assertIn("https://b.org/", data)
 
     def test_blocked_suggestion_is_not_used(self):
-        _, readme = self.run_main(404, 404, suggestion_status=403)
-        self.assertIn("https://a.com/x", readme)
+        _, data = self.run_main(404, 404, suggestion_status=403)
+        self.assertIn("https://a.com/x", data)
+
+    def test_suggestion_that_would_break_the_data_is_not_used(self):
+        for suggestion in ("http://b.org/", "https://a.com/x/"):
+            _, data = self.run_main(404, 404, suggestion=suggestion)
+            self.assertEqual(data, "url: https://a.com/x\n")
 
 
 class ReplaceUrlTest(unittest.TestCase):
@@ -182,7 +208,8 @@ class ReadmeFormatTest(unittest.TestCase):
     def test_entries_follow_the_contributing_format(self):
         pattern = re.compile(
             r"\* \[[^\]]+\]\(https://[^)\s]+\): .+\. "
-            r"`(Beginner|Intermediate|Advanced)`( `Editor's pick`)?"
+            r"`(Beginner|Intermediate|Advanced)` "
+            r"`(Free|Open source|Free tier|Partly free|Preview only)`( `Editor's pick`)?"
         )
         bad = [line for line in self.entries if not pattern.fullmatch(line)]
         self.assertEqual(bad, [])

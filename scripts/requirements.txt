@@ -1,2 +1,4 @@
 # Optional helper for local runs; GitHub Actions uses the system CA store.
 certifi>=2024.0.0
+# Reads data/resources.yml.
+PyYAML>=6.0
