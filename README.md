@@ -4,7 +4,7 @@ Free courses, books, papers and tools for learning AI, in the order you would st
 
 You don't need every link. Each stage names one place to start and something to build before you go on. If you already know the basics, skip ahead.
 
-Everything here is free or has a usable free tier, and nothing is pirated. A script checks the links every Thursday, and the latest result is in [link-health-report.md](link-health-report.md).
+Most of the list is free, and nothing is pirated. Where only part of something is free, the entry says so. Guides and docs are free to read, but running their examples against a hosted model can cost money. A script checks the links every Thursday, and the latest result is in [link-health-report.md](link-health-report.md).
 
 ## Contents
 
@@ -27,45 +27,45 @@ Everything here is free or has a usable free tier, and nothing is pirated. A scr
   * [Newsletters and reading](#newsletters-and-reading)
   * [Communities and forums](#communities-and-forums)
 
-Each entry is marked `Beginner`, `Intermediate` or `Advanced`. `Editor's pick` means start there if you only have time for one.
+Each entry is marked `Beginner`, `Intermediate` or `Advanced`. In the roadmap, `Beginner` means new to that topic, so check what the stage asks for first. `Editor's pick` means start there if you only have time for one.
 
 ## Learning roadmap
 
 ### Foundations: Python, math and ML basics
 
-No background needed. Start with CS50's Python course, which runs 9 weeks at 3 to 9 hours a week. Move on once you can write a script that loads a CSV, works out the mean and spread of each column, and plots two of them against each other.
+No background needed. Start with CS50's Python course, which has ten weeks of material. Move on once you can write a script that loads a CSV, works out the mean and spread of each column, and plots two of them against each other.
 
 #### Python for AI
-* [Python.org official tutorial](https://docs.python.org/3/tutorial/): The official tutorial for the language. `Beginner`
-* [Real Python](https://realpython.com/): Practical Python articles and guides. `Beginner`
+* [Python.org official tutorial](https://docs.python.org/3/tutorial/): The official tutorial, written for people who already program in another language. `Intermediate`
+* [Real Python](https://realpython.com/): Practical Python articles and guides; full access needs a paid membership. `Beginner`
 * [CS50 Introduction to Programming with Python](https://cs50.harvard.edu/python/): Free Harvard course with problem sets. `Beginner` `Editor's pick`
 
 #### Math for ML
 * [Essence of Linear Algebra (3Blue1Brown)](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab): Visual intuition for vectors and matrices. `Beginner` `Editor's pick`
 * [Essence of Calculus (3Blue1Brown)](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr): Derivatives and integrals the geometric way. `Beginner`
-* [Mathematics for Machine Learning (Imperial / Coursera free audit)](https://www.coursera.org/specializations/mathematics-machine-learning): Linear algebra, multivariate calculus, PCA. `Intermediate`
+* [Mathematics for Machine Learning (Imperial / Coursera)](https://www.coursera.org/specializations/mathematics-machine-learning): Linear algebra, multivariate calculus, PCA. Free preview only; the full course is paid, with financial aid. `Intermediate`
 * [Immersive Linear Algebra](https://immersivemath.com/ila/index.html): Interactive free linear algebra book. `Beginner`
 * [StatQuest with Josh Starmer](https://www.youtube.com/@statquest): Clear stats/ML explainers. `Beginner`
 
 #### First ML overview
 * [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course): Free structured ML intro from Google. `Beginner` `Editor's pick`
-* [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/): Top-down deep learning for practitioners. `Beginner`
+* [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/): Top-down deep learning; expects about a year of coding experience. `Intermediate`
 * [Elements of AI](https://www.elementsofai.com/): Non-technical AI literacy course. `Beginner`
 
 ### Machine learning
 
-You should be comfortable with Python, basic algebra and some statistics. Start with An Introduction to Statistical Learning if you like books, or the Machine Learning Specialization if you prefer video (2 months at 10 hours a week). Then train a model on a Kaggle dataset, compare it with a simple baseline, and write down where it fails.
+You should be comfortable with Python, basic algebra and some statistics. Start with An Introduction to Statistical Learning if you like books, or Kaggle Learn if you prefer short lessons with code. Both are free. Then train a model on a Kaggle dataset, compare it with a simple baseline, and write down where it fails.
 
 #### Courses
-* [Andrew Ng Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction): Classic supervised/unsupervised foundations (audit free). `Beginner`
+* [Andrew Ng Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction): Classic supervised/unsupervised foundations. Free preview only; the full course is paid, with financial aid. `Beginner`
 * [MIT 6.036 Introduction to Machine Learning](https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/about): Rigorous undergrad ML. `Intermediate`
 * [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html): Definitive classical ML library docs. `Beginner`
 * [Kaggle Learn](https://www.kaggle.com/learn): Short free micro-courses with notebooks. `Beginner`
 
 #### Free books and notes
 * [An Introduction to Statistical Learning (ISLP)](https://www.statlearning.com/): Free PDF with labs in Python. `Beginner` `Editor's pick`
-* [Hands-On Machine Learning resources (Geron companion)](https://github.com/ageron/handson-ml3): Official notebooks for the popular book. `Intermediate`
-* [Pattern Recognition and Machine Learning (Bishop) errata and resources](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/): Classic probabilistic ML reference. `Advanced`
+* [Hands-On Machine Learning resources (Geron companion)](https://github.com/ageron/handson-ml3): Free official notebooks; the book itself is paid. `Intermediate`
+* [Pattern Recognition and Machine Learning (Bishop)](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/): Classic probabilistic ML textbook, free as a PDF. `Advanced`
 * [Probabilistic Machine Learning (Murphy) book site](https://probml.github.io/pml-book/): Modern free draft / companion materials. `Advanced`
 
 #### Practice
@@ -74,11 +74,11 @@ You should be comfortable with Python, basic algebra and some statistics. Start 
 
 ### Deep learning
 
-You need Python, derivatives and matrix multiplication. Start with Karpathy's Zero to Hero. The Deep Learning Specialization is the longer, more structured route (3 months at 10 hours a week). Before moving on, write a small network in NumPy, rebuild it in PyTorch, and check that the results match.
+You need Python, derivatives and matrix multiplication. Start with Karpathy's Zero to Hero. Dive into Deep Learning is the longer, more structured route. Both are free. Before moving on, write a small network in NumPy, rebuild it in PyTorch, and check that the results match.
 
 #### Courses
 * [Neural Networks: Zero to Hero (Andrej Karpathy)](https://karpathy.ai/zero-to-hero.html): Build neural nets and GPT pieces from scratch. `Intermediate` `Editor's pick`
-* [DeepLearning.AI Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning): CNNs, RNNs, sequence models (audit free). `Intermediate`
+* [DeepLearning.AI Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning): CNNs, RNNs, sequence models. Free preview only; the full course is paid, with financial aid. `Intermediate`
 * [Stanford CS231n](https://cs231n.stanford.edu/): Computer vision classic course. `Advanced`
 * [MIT 6.S191 Introduction to Deep Learning](https://introtodeeplearning.com/): Short, intense DL intro with labs. `Intermediate`
 * [NYU Deep Learning (Yann LeCun)](https://atcold.github.io/NYU-DLSP21/): Free course materials and notebooks. `Advanced`
@@ -100,7 +100,7 @@ Come here after you have trained at least one network in PyTorch. Start with the
 #### Courses
 * [Hugging Face LLM Course](https://huggingface.co/learn/llm-course): Transformers, tokenizers, fine-tuning. `Intermediate` `Editor's pick`
 * [Stanford CS224n NLP with Deep Learning](https://web.stanford.edu/class/cs224n/): Foundational NLP course. `Advanced`
-* [DeepLearning.AI Generative AI courses](https://www.deeplearning.ai/courses/): Short free GenAI / LLM courses. `Beginner`
+* [DeepLearning.AI Generative AI courses](https://www.deeplearning.ai/courses/): Short GenAI / LLM courses. Videos are free; graded work and full labs need a paid plan. `Beginner`
 * [LangChain Academy](https://academy.langchain.com/): Free courses on LangChain and LangGraph. `Intermediate`
 
 #### Prompting and LLM engineering
@@ -148,12 +148,12 @@ Pick one area and finish something. Made With ML is a good start if you want to 
 #### Speech and multimodal
 * [OpenAI Whisper](https://github.com/openai/whisper): Open source speech recognition. `Intermediate`
 * [Hugging Face Audio Course](https://huggingface.co/learn/audio-course): ASR, TTS, audio transformers. `Intermediate`
-* [Stable Diffusion web resources (Stability)](https://stability.ai/): The company behind Stable Diffusion. `Intermediate`
+* [Hugging Face Diffusion Models Course](https://huggingface.co/learn/diffusion-course): Free course on how diffusion models work, with notebooks. `Intermediate`
 
 #### MLOps and production
-* [Made With ML](https://madewithml.com/): Production ML course (free). `Intermediate` `Editor's pick`
-* [Full Stack Deep Learning](https://fullstackdeeplearning.com/): Course on shipping ML systems. `Intermediate`
-* [Weights and Biases Docs](https://docs.coreweave.com/forge-home): Experiment tracking. `Beginner`
+* [Made With ML](https://madewithml.com/): Self-paced lessons on taking ML to production, with open source code. `Intermediate` `Editor's pick`
+* [Full Stack Deep Learning](https://fullstackdeeplearning.com/): Free courses on shipping ML systems; the latest are from 2022 and 2023. `Intermediate`
+* [Weights and Biases Docs](https://docs.coreweave.com/forge-home): Experiment tracking, now part of CoreWeave Forge. `Beginner`
 * [MLflow Documentation](https://mlflow.org/docs/latest/index.html): Open-source ML lifecycle. `Intermediate`
 
 #### Careers and interviews
@@ -163,24 +163,19 @@ Pick one area and finish something. Made With ML is a good start if you want to 
 ## Tools and APIs
 
 ### Chat and coding assistants
-| Tool | Link | Notes |
-|------|------|-------|
-| ChatGPT | https://chatgpt.com/ | Free tier + paid |
-| Google Gemini | https://gemini.google.com/ | Strong free multimodal |
-| Claude | https://claude.ai/ | Free tier available |
-| Microsoft Copilot | https://copilot.com/ | Free assistant in Edge/Windows |
-| Perplexity | https://www.perplexity.ai/ | Search-grounded answers |
-| Cursor | https://cursor.com/ | AI-first code editor |
-| GitHub Copilot | https://github.com/features/copilot | Free for eligible students / OSS |
+* [ChatGPT](https://chatgpt.com/): General assistant with a free tier. `Beginner`
+* [Google Gemini](https://gemini.google.com/): General assistant with a free tier. `Beginner`
+* [Claude](https://claude.ai/): General assistant with a free tier. `Beginner`
+* [Microsoft Copilot](https://copilot.com/): General assistant, free with a Microsoft account. `Beginner`
+* [Perplexity](https://www.perplexity.ai/): Answers questions with web sources; has a free tier. `Beginner`
+* [Cursor (now Grok Build)](https://cursor.com/): AI code editor; the free plan has limited agent use. `Intermediate`
+* [GitHub Copilot](https://github.com/features/copilot): Coding assistant; free plan for individuals with monthly limits. `Intermediate`
 
 ### Free and freemium LLM APIs
-* [GroqCloud](https://console.groq.com/): Very fast OpenAI-compatible inference. `Beginner`
-* [Google AI Studio (Gemini API)](https://aistudio.google.com/): Free Gemini API key tier. `Beginner`
-* [OpenRouter](https://openrouter.ai/): Multi-model router with free models. `Beginner`
-* [Together AI](https://www.together.ai/): Open-model inference (free credits). `Intermediate`
-* [Fireworks AI](https://fireworks.ai/): Fast inference for open models. `Intermediate`
-* [Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers): Run models via HF. `Intermediate`
-* [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/): Edge AI inference free tier. `Intermediate`
+* [GroqCloud](https://console.groq.com/): Very fast OpenAI-compatible inference; free plan with rate limits. `Beginner`
+* [Google AI Studio (Gemini API)](https://aistudio.google.com/): Free tier for some Gemini models; Google may use free tier content to improve its products. `Beginner`
+* [OpenRouter](https://openrouter.ai/): Multi-model router; some models are free, with a daily request limit. `Beginner`
+* [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/): Edge AI inference with a free daily allowance. `Intermediate`
 
 ### Local AI
 * [Ollama](https://ollama.com/): Run LLMs locally with a simple CLI. `Beginner` `Editor's pick`
@@ -202,7 +197,7 @@ Pick one area and finish something. Made With ML is a good start if you want to 
 * [LiteLLM](https://docs.litellm.ai/): Unified API across 100+ providers. `Intermediate`
 
 ### Embeddings and vector databases
-* [Chroma](https://www.trychroma.com/): Developer-friendly vector DB. `Beginner`
+* [Chroma](https://www.trychroma.com/): Open source vector database you run yourself; its cloud service closed in December 2026. `Beginner`
 * [Qdrant](https://qdrant.tech/): Vector search engine (open-source + cloud). `Intermediate`
 * [Weaviate](https://weaviate.io/): Open-source vector database. `Intermediate`
 * [pgvector](https://github.com/pgvector/pgvector): Vector extension for Postgres. `Intermediate`
@@ -222,14 +217,14 @@ Pick one area and finish something. Made With ML is a good start if you want to 
 ## Practice and communities
 
 ### Hands on labs and platforms
-* [Google Colab](https://colab.research.google.com/): Free GPU notebooks in the browser. `Beginner` `Editor's pick`
+* [Google Colab](https://colab.research.google.com/): Free notebooks in the browser; GPU access is limited and not guaranteed. `Beginner` `Editor's pick`
 * [Kaggle Notebooks](https://www.kaggle.com/code): Free notebooks + GPUs + datasets. `Beginner`
 * [Hugging Face Spaces](https://huggingface.co/spaces): Host demos for free. `Beginner`
 * [Weights and Biases Reports / gallery](https://forge.coreweave.com/forge-reports): Public ML write-ups. `Intermediate`
-* [LeetCode](https://leetcode.com/): Algorithms practice (useful for ML interviews). `Beginner`
-* [NeetCode](https://neetcode.io/): Curated coding interview paths. `Beginner`
-* [Lightning AI Studios](https://lightning.ai/): Cloud studios for PyTorch Lightning. `Intermediate`
-* [Modal](https://modal.com/): Serverless GPUs for experiments (free credits). `Intermediate`
+* [LeetCode](https://leetcode.com/): Algorithms practice, useful for ML interviews; some problems need a paid plan. `Beginner`
+* [NeetCode](https://neetcode.io/): Curated coding interview paths; some content needs a paid plan. `Beginner`
+* [Lightning AI Studios](https://lightning.ai/): Cloud notebooks with one free CPU studio; GPUs cost extra. `Intermediate`
+* [Modal](https://modal.com/): Serverless GPUs for experiments; $30 of free credits a month. `Intermediate`
 
 ### Newsletters and reading
 * [The Batch (DeepLearning.AI)](https://www.deeplearning.ai/the-batch/): Weekly AI news from Andrew Ng's team. `Beginner`
