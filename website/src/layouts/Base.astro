@@ -1,0 +1,76 @@
+---
+import "@fontsource/overpass/latin-400.css";
+import "@fontsource/overpass/latin-600.css";
+import "@fontsource/overpass/latin-700.css";
+import "@fontsource/overpass/latin-800.css";
+import "../styles/global.css";
+import preview from "../../../assets/social-preview.png";
+import { REPO, link } from "../lib/data.ts";
+interface Props { title: string; description: string; page?: "paths" | "library"; noindex?: boolean }
+const { title, description, page, noindex } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const current = (name: string) => (page === name ? "page" : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href={link("favicon.svg")} />
+    <link rel="sitemap" href={link("sitemap-index.xml")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(preview.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("awesome-ai-resources:theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href={link()}>
+          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path class="l a" d="M3 16h26" /><path class="l b" d="M3 10h7l5-6h14" /><path class="l c" d="M3 22h7l5 6h14" /><circle class="dot" cx="9" cy="16" r="4" /></svg>
+          <span>Awesome AI Resources</span>
+        </a>
+        <nav aria-label="Main">
+          <a href={link("paths/zero-cost/")} aria-current={current("paths")}>Paths</a>
+          <a href={link("library/")} aria-current={current("library")}>Library</a>
+          <a href={REPO}>GitHub</a>
+        </nav>
+        <button class="icon js-only" id="theme" type="button" aria-label="Switch between light and dark">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <p>The list is free to copy under CC0. Found a mistake or a dead link? <a href={`${REPO}/issues`}>Tell us on GitHub</a>.</p>
+        <p>Maintained by <a href="https://github.com/mohabdelkarim">Mohamed Abdelkarim</a></p>
+      </div>
+    </footer>
+    <script>
+      document.querySelector("#theme")?.addEventListener("click", () => {
+        const root = document.documentElement;
+        const dark = root.dataset.theme
+          ? root.dataset.theme === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = dark ? "light" : "dark";
+        try {
+          localStorage.setItem("awesome-ai-resources:theme", root.dataset.theme);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

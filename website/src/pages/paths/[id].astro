@@ -1,0 +1,101 @@
+---
+import Labels from "../../components/Labels.astro";
+import Base from "../../layouts/Base.astro";
+import { type Path, byId, link, paths } from "../../lib/data.ts";
+import { LINES } from "../../lib/map.ts";
+
+export const getStaticPaths = () => paths.map((path) => ({ params: { id: path.id }, props: { path } }));
+interface Props { path: Path }
+const { path } = Astro.props;
+const shared = (stop: string) => paths.filter((other) => other !== path && other.steps.some((step) => step.stop === stop));
+const checked = path.checked && new Date(path.checked).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+<Base title={`${path.name} | Awesome AI Resources`} description={path.goal} page="paths">
+  <div class="wrap" id="path" data-path={path.id}>
+    <nav class="tabs" aria-label="Paths">
+      {paths.map((other) => (
+        <a class={`k${LINES[other.id]}`} href={link(`paths/${other.id}/`)} aria-current={other === path ? "page" : undefined}><i></i>{other.name}</a>
+      ))}
+    </nav>
+    <div class="phead"><h1>{path.name}</h1><p class="lead">{path.goal}</p></div>
+    <div class={`pcols k${LINES[path.id]}`}>
+      <aside class="side" aria-label="About this path">
+        <section class="js-only">
+          <h2 class="sr">Your progress</h2>
+          <p class="big" role="status">{path.steps.length} steps to go</p>
+          <div class="meter"><b></b></div>
+          <p>Saved only in this browser. <button type="button" class="link" id="reset" hidden>Start over</button></p>
+        </section>
+        <section><h2>What you need</h2><ul>{path.needs.map((need) => <li>{need}</li>)}</ul></section>
+        {checked && (
+          <section><h2>Costs nothing</h2><p>No payment, credit card, paid API key or GPU of your own. Checked on {checked}.</p></section>
+        )}
+      </aside>
+      <ol class="steps">
+        {path.steps.map((step, i) => (
+          <li id={step.stop}>
+            <span class="num" aria-hidden="true"><span>{i + 1}</span><svg viewBox="0 0 20 20" width="22"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3.2" /></svg></span>
+            <h2>{step.title}</h2>
+            {shared(step.stop).length > 0 && (
+              <p class="also">Also on {shared(step.stop).map((other, n) => <>{n > 0 && " and "}<a href={link(`paths/${other.id}/#${step.stop}`)}>{other.name}</a></>)}</p>
+            )}
+            <p class="txt">{step.text}</p>
+            <ul class="rl">
+              {step.resources.map((id) => byId.get(id)!).map((resource) => (
+                <li>
+                  <a class="nm" href={resource.url}>{resource.name}</a>
+                  <p class="ds">{resource.description}</p>
+                  <p class="meta"><Labels access={resource.access} level={resource.level} /></p>
+                </li>
+              ))}
+            </ul>
+            <button type="button" class="btn quiet mark js-only" data-title={step.title}>Mark as done</button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { load, save } from "../../lib/storage.ts";
+
+  const root = document.querySelector<HTMLElement>("#path")!;
+  const key = `done:${root.dataset.path}`;
+  const steps = [...root.querySelectorAll<HTMLElement>(".steps > li")];
+  const reset = root.querySelector<HTMLButtonElement>("#reset")!;
+  // Forget steps that were removed from the path since the last visit.
+  let done = load(key).filter((id) => steps.some((step) => step.id === id));
+
+  function draw() {
+    for (const step of steps) {
+      const isDone = done.includes(step.id);
+      const button = step.querySelector<HTMLButtonElement>(".mark")!;
+      step.classList.toggle("done", isDone);
+      button.textContent = isDone ? "Mark as not done" : "Mark as done";
+      button.setAttribute("aria-label", `${button.textContent}: ${button.dataset.title}`);
+    }
+    const count = done.length;
+    root.querySelector(".big")!.textContent = !count
+      ? `${steps.length} steps to go`
+      : count < steps.length ? `${count} of ${steps.length} steps done` : "You finished this path";
+    root.querySelector<HTMLElement>(".meter b")!.style.width = `${(100 * count) / steps.length}%`;
+    reset.hidden = !count;
+  }
+
+  function update(next: string[]) {
+    done = next;
+    save(key, done);
+    draw();
+  }
+
+  for (const step of steps) {
+    step.querySelector(".mark")!.addEventListener("click", () =>
+      update(done.includes(step.id) ? done.filter((id) => id !== step.id) : [...done, step.id]),
+    );
+  }
+  reset.addEventListener("click", () => {
+    if (confirm("Clear your progress on this path?")) update([]);
+  });
+  draw();
+</script>

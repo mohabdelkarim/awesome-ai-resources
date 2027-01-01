@@ -9,3 +9,11 @@ venv/
 .idea/
 .vscode/
 .cursor/
+
+# Website
+node_modules/
+website/dist/
+website/.astro/
+
+# Local editor and preview settings
+.claude/

@@ -1,0 +1,32 @@
+---
+import { link, paths } from "../lib/data.ts";
+import { LINES, TRACKS, rows, stations } from "../lib/map.ts";
+const first = paths[0].id;
+const target = (on: string[], stop: string) => link(`paths/${on.includes(first) ? first : on[0]}/#${stop}`);
+const fade = (line: string) => line !== LINES[first] && "off";
+---
+<div id="map">
+  <svg class="net" viewBox="0 -14 1130 280" role="group" aria-label="The learning paths drawn as lines that share stations">
+    {TRACKS.map(([line, d]) => <path class:list={["ln", line, fade(line)]} data-line={line} d={d} />)}
+    {stations(paths).map((s) => (
+      <a class:list={["stop", !s.paths.includes(first) && "off"]} href={target(s.paths, s.stop)} data-stop={s.stop} data-paths={s.paths.join(" ")}>
+        <rect x={s.x - 9} y={s.top} width="18" height={s.height} rx="9" />
+        <text x={s.x} y={s.textY}>{s.name}</text>
+      </a>
+    ))}
+  </svg>
+  <ol class="rows">
+    {rows(paths).map((row) => (
+      <li>
+        <a class:list={["stop", !row.paths.includes(first) && "off"]} href={target(row.paths, row.stop)} data-stop={row.stop} data-paths={row.paths.join(" ")}>
+          <svg viewBox="0 0 76 46" aria-hidden="true">
+            {row.tracks.map((t) => (
+              <path class:list={["ln", t.line, fade(t.line)]} data-line={t.line} d={`M${t.x} ${t.from === "middle" ? 23 : -1}V${t.to === "middle" ? 23 : 47}`} />
+            ))}
+            <rect x={row.left} y="15" width={row.width} height="16" rx="8" />
+          </svg>{row.name}
+        </a>
+      </li>
+    ))}
+  </ol>
+</div>

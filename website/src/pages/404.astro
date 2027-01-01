@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import { link } from "../lib/data.ts";
+---
+<Base title="Page not found | Awesome AI Resources" description="This page does not exist." noindex>
+  <section class="hero wrap">
+    <h1>This page does not exist</h1>
+    <p class="lead">The address may be mistyped, or the page may have moved.</p>
+    <p class="away"><a class="btn" href={link("library/")}>Search the library</a> <a class="btn quiet" href={link()}>See the paths</a></p>
+  </section>
+</Base>
