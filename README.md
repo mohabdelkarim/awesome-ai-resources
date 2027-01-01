@@ -256,3 +256,9 @@ Pick one area and finish something. Made With ML is a good start if you want to 
 Suggestions are welcome. [contributing.md](contributing.md) explains what fits and how to format an entry. If you don't want to open a pull request, open an issue instead.
 
 Maintained by [Mohamed Abdelkarim](https://github.com/mohabdelkarim).
+
+## Scheduled publishing
+
+Scheduled Git writes require the repository secret `PUSH_TOKEN`. The workflow checks the account, primary verified email, remote and branch before publishing through the GitHub CLI. A missing or mismatched credential stops publication. Checkout credentials are never reused for pushes.
+
+For a fork, review the repository and owner checks in the workflow and `.github/owner-git.sh` before enabling scheduled writes. Use a token limited to the intended repository with Contents read/write and Email addresses read. Grant issue or pull request permissions only if you use those features.
