@@ -52,6 +52,35 @@ class StatusTest(unittest.TestCase):
             self.assertFalse(result.confirmed, status)
 
 
+class HiddenFailureTest(unittest.TestCase):
+    """Discord and YouTube answer 200 even when the invite or video is gone."""
+
+    def check(self, url: str, final_url: str, lookup) -> CheckResult:
+        page = mock.MagicMock()
+        page.__enter__.return_value = mock.Mock(status=200, geturl=lambda: final_url)
+        if isinstance(lookup, int) and lookup != 200:
+            lookup = urllib.error.HTTPError("https://api", lookup, "x", None, None)
+        elif lookup == 200:
+            lookup = page
+        with mock.patch.object(verify_links.urllib.request, "urlopen", side_effect=[page, lookup]):
+            return check_url(LinkRef("Foo", url, 3))
+
+    def test_missing_invite_or_playlist_is_dead(self):
+        for url, final_url in [
+            ("https://discord.com/invite/gone", "https://discord.com/invite/gone"),
+            ("https://huggingface.co/join/discord", "https://discord.com/invite/gone"),
+            ("https://www.youtube.com/playlist?list=x", "https://consent.youtube.com/m?c=1"),
+        ]:
+            result = self.check(url, final_url, 404)
+            self.assertFalse(result.ok, url)
+            self.assertEqual(result.status, 404)
+
+    def test_working_invite_or_failed_lookup_keeps_the_page_result(self):
+        for lookup in (200, 429, 500, TimeoutError("slow")):
+            result = self.check("https://discord.gg/x", "https://discord.com/invite/x", lookup)
+            self.assertTrue(result.confirmed, lookup)
+
+
 class ExtractLinksTest(unittest.TestCase):
     def test_a_url_used_twice_is_checked_once(self):
         text = "1. [A](https://a.com/)\n* [A](https://a.com/): Foo. https://b.com/"
@@ -155,6 +184,11 @@ class ReplaceUrlTest(unittest.TestCase):
 
 
 class MovedWarningTest(unittest.TestCase):
+    def test_join_link_that_leads_to_discord_by_design(self):
+        ref = LinkRef("Foo", "https://huggingface.co/join/discord", 3)
+        final = "https://discord.com/invite/abc"
+        self.assertIsNone(moved_warning(CheckResult(ref, True, 200, None, final)))
+
     def test_flags_other_site_and_renamed_repo(self):
         self.assertIn("another site", moved_warning(
             result("https://paperswithcode.com/", "https://huggingface.co/papers/trending")))

@@ -1228,7 +1228,7 @@ sections:
             requires: []
           - id: hugging-face-discord
             name: "Hugging Face Discord"
-            url: https://discord.com/invite/hugging-face
+            url: https://huggingface.co/join/discord
             description: "Official HF community."
             level: beginner
             access: free
