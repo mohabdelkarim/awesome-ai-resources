@@ -20,7 +20,7 @@ if ! git diff --quiet -- README.md; then
   else
     git switch --quiet -c "$branch"
     git add README.md
-    git commit --quiet -m "fix: suggested link repairs"
+    git commit --quiet -m "Replace dead links"
     git push origin "$branch"
     git switch --quiet "$default_branch"
 
@@ -50,5 +50,5 @@ if git diff --quiet -I '^# Link report:' -- "$report" && [ "$age_days" -lt 28 ];
 fi
 
 git add "$report"
-git commit --quiet -m "chore: update link check report"
+git commit --quiet -m "Update the link report"
 git push origin "$default_branch"

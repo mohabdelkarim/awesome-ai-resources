@@ -146,7 +146,7 @@ Pick one area and finish something. Made With ML is a good start if you want to 
 * [PyTorch Vision Docs](https://docs.pytorch.org/vision/stable/index.html): Models, datasets, transforms. `Intermediate`
 
 #### Speech and multimodal
-* [OpenAI Whisper](https://github.com/openai/whisper): Robust speech recognition. `Intermediate`
+* [OpenAI Whisper](https://github.com/openai/whisper): Open source speech recognition. `Intermediate`
 * [Hugging Face Audio Course](https://huggingface.co/learn/audio-course): ASR, TTS, audio transformers. `Intermediate`
 * [Stable Diffusion web resources (Stability)](https://stability.ai/): The company behind Stable Diffusion. `Intermediate`
 
